@@ -22,9 +22,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2.0">
+    <link rel="stylesheet" href="style.css?v=2.1">
 </head>
 
 <body>
@@ -56,36 +56,46 @@
                 <span class="meta-text">Fondata nel 1992 · Sant'Egidio alla Vibrata, Abruzzo</span>
             </div>
             <h1 class="hero-title">
-                Qualità che parte<br>
-                <em>dalla materia prima</em>
+                Adriatica<br>
+                <em>Salumi</em>
             </h1>
             <p class="hero-sub">
-                Lavorazione artigianale di carni suine fresche, 100% italiane.<br>
-                Tra il Gran Sasso e il Mar Adriatico, da tre generazioni.
+                Nelle colline abruzzesi, tra il Gran Sasso e il Mar Adriatico,<br>
+                ci impegniamo a garantire la massima qualità. Uniamo il rigore<br>
+                della selezione alla purezza della materia prima,<br>
+                esclusivamente fresca e italiana.
             </p>
             <div class="hero-actions">
                 <a href="#prodotti" class="btn btn-primary">Scopri i prodotti</a>
                 <a href="#storia" class="btn btn-ghost">Chi siamo</a>
             </div>
         </div>
-        <div class="hero-visual">
-            <div class="hero-stat-grid">
-                <div class="hero-stat">
-                    <span class="stat-num">1992</span>
-                    <span class="stat-label">Anno di fondazione</span>
-                </div>
-                <div class="hero-stat">
-                    <span class="stat-num">3</span>
-                    <span class="stat-label">Generazioni</span>
-                </div>
-                <div class="hero-stat">
-                    <span class="stat-num">100%</span>
-                    <span class="stat-label">Suino italiano</span>
-                </div>
-                <div class="hero-stat">
-                    <span class="stat-num">0</span>
-                    <span class="stat-label">Compromessi</span>
-                </div>
+        <div class="hero-carousel" aria-label="Lavorazioni Adriatica Salumi">
+            <div class="hero-carousel-track">
+                <figure class="hero-slide">
+                    <img src="img/view/selezionequalita.png" alt="Selezione e controllo qualita delle carni">
+                    <figcaption>Selezione qualita</figcaption>
+                </figure>
+                <figure class="hero-slide">
+                    <img src="img/view/tagliosalsiccia.png" alt="Taglio artigianale della salsiccia">
+                    <figcaption>Taglio salsiccia</figcaption>
+                </figure>
+                <figure class="hero-slide">
+                    <img src="img/view/preprazionerolle.png" alt="Preparazione manuale del rolle">
+                    <figcaption>Preparazione rolle</figcaption>
+                </figure>
+                <figure class="hero-slide" aria-hidden="true">
+                    <img src="img/view/selezionequalita.png" alt="">
+                    <figcaption>Selezione qualita</figcaption>
+                </figure>
+                <figure class="hero-slide" aria-hidden="true">
+                    <img src="img/view/tagliosalsiccia.png" alt="">
+                    <figcaption>Taglio salsiccia</figcaption>
+                </figure>
+                <figure class="hero-slide" aria-hidden="true">
+                    <img src="img/view/preprazionerolle.png" alt="">
+                    <figcaption>Preparazione rolle</figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -151,226 +161,149 @@
                 <p>Una selezione rigorosa, lavorata con cura e nel pieno rispetto della materia prima.</p>
             </div>
 
-            <div class="product-list">
+            <div class="product-grid">
 
                 <!-- Salsiccia Classica -->
-                <article class="product-row" data-product="salsiccia-classica">
-                    <div class="product-row-header" onclick="toggleProduct(this)">
-                        <div class="product-row-left">
+                <div class="product-card" onclick="toggleProductDetails(this)">
+                    <div class="product-header">
+                        <div class="product-header-left">
                             <span class="product-index">01</span>
-                            <div>
-                                <h3 class="product-name">Salsiccia Classica</h3>
-                                <p class="product-tagline">Preparata secondo la tradizione abruzzese con carni di prima
-                                    scelta.</p>
-                            </div>
+                            <h3 class="product-name">Salsiccia Classica</h3>
                         </div>
-                        <button class="product-toggle-btn" aria-label="Espandi">
-                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M3 6L9 12L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                            </svg>
-                        </button>
+                        <span class="toggle-icon">+</span>
                     </div>
-                    <div class="product-row-body">
-                        <div class="product-body-inner">
-                            <div class="product-img-wrap">
+                    <p class="product-preview">Preparata secondo la tradizione abruzzese con carni di prima scelta.</p>
+                    <div class="product-details">
+                        <div class="details-content">
+                            <div class="product-image-container">
                                 <img src="img/salsicce.png" alt="Salsiccia Classica" loading="lazy">
                             </div>
-                            <div class="product-body-text">
+                            <div class="product-info-text">
                                 <p>La nostra Salsiccia Classica è preparata secondo l'autentica tradizione abruzzese,
-                                    utilizzando esclusivamente carni selezionate da suini 100% italiani. L'impasto è
-                                    arricchito con un mix equilibrato di spezie che esaltano il sapore senza coprire la
-                                    genuinità della carne.</p>
-                                <div class="product-specs">
-                                    <div class="spec-row">
-                                        <span class="spec-key">Ingredienti</span>
-                                        <span class="spec-val">Carne di suino 100% italiano, sale, spezie</span>
-                                    </div>
-                                    <div class="spec-row">
-                                        <span class="spec-key">Origine</span>
-                                        <span class="spec-val">Suino italiano certificato</span>
-                                    </div>
-                                </div>
+                                    utilizzando esclusivamente carni selezionate. L'impasto è arricchito con un mix
+                                    equilibrato di spezie che esaltano il sapore senza coprire la genuinità della carne.
+                                </p>
+                                <ul class="tech-list">
+                                    <li><strong>Ingredienti</strong> Carne di suino, sale, spezie</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
-                </article>
+                </div>
 
                 <!-- Salsiccia Sale e Pepe -->
-                <article class="product-row" data-product="sale-pepe">
-                    <div class="product-row-header" onclick="toggleProduct(this)">
-                        <div class="product-row-left">
+                <div class="product-card" onclick="toggleProductDetails(this)">
+                    <div class="product-header">
+                        <div class="product-header-left">
                             <span class="product-index">02</span>
-                            <div>
-                                <h3 class="product-name">Salsiccia Sale e Pepe</h3>
-                                <p class="product-tagline">Una variante saporita con speziatura semplice ma d'effetto.
-                                </p>
-                            </div>
+                            <h3 class="product-name">Salsiccia Sale e Pepe</h3>
                         </div>
-                        <button class="product-toggle-btn" aria-label="Espandi">
-                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M3 6L9 12L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                            </svg>
-                        </button>
+                        <span class="toggle-icon">+</span>
                     </div>
-                    <div class="product-row-body">
-                        <div class="product-body-inner">
-                            <div class="product-img-wrap">
+                    <p class="product-preview">Una variante saporita con speziatura semplice ma d'effetto.</p>
+                    <div class="product-details">
+                        <div class="details-content">
+                            <div class="product-image-container">
                                 <img src="img/salsicceOasi.png" alt="Salsiccia Sale e Pepe" loading="lazy">
                             </div>
-                            <div class="product-body-text">
+                            <div class="product-info-text">
                                 <p>La Salsiccia Sale e Pepe è la scelta perfetta per chi ama i sapori puliti ed
-                                    essenziali. Realizzata con tagli pregiati di carne suina italiana, viene
-                                    aromatizzata semplicemente con sale marino e pepe nero macinato fresco.</p>
-                                <div class="product-specs">
-                                    <div class="spec-row">
-                                        <span class="spec-key">Ingredienti</span>
-                                        <span class="spec-val">Carne di suino 100% italiano, sale marino, pepe
-                                            nero</span>
-                                    </div>
-                                    <div class="spec-row">
-                                        <span class="spec-key">Origine</span>
-                                        <span class="spec-val">Suino italiano certificato</span>
-                                    </div>
-                                </div>
+                                    essenziali. Realizzata con tagli pregiati di carne suina, viene aromatizzata
+                                    semplicemente con sale marino e pepe nero macinato fresco.</p>
+                                <ul class="tech-list">
+                                    <li><strong>Ingredienti</strong> Carne di suino, sale marino, pepe nero</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
-                </article>
+                </div>
 
                 <!-- Spiedone -->
-                <article class="product-row" data-product="spiedone">
-                    <div class="product-row-header" onclick="toggleProduct(this)">
-                        <div class="product-row-left">
+                <div class="product-card" onclick="toggleProductDetails(this)">
+                    <div class="product-header">
+                        <div class="product-header-left">
                             <span class="product-index">03</span>
-                            <div>
-                                <h3 class="product-name">Spiedone</h3>
-                                <p class="product-tagline">Tagliato e preparato a mano, ideale per le grigliate.</p>
-                            </div>
+                            <h3 class="product-name">Spiedone</h3>
                         </div>
-                        <button class="product-toggle-btn" aria-label="Espandi">
-                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M3 6L9 12L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                            </svg>
-                        </button>
+                        <span class="toggle-icon">+</span>
                     </div>
-                    <div class="product-row-body">
-                        <div class="product-body-inner">
-                            <div class="product-img-wrap">
+                    <p class="product-preview">Tagliato e preparato a mano, ideale per le grigliate.</p>
+                    <div class="product-details">
+                        <div class="details-content">
+                            <div class="product-image-container">
                                 <img src="img/Spiedoni.png" alt="Spiedone" loading="lazy">
                             </div>
-                            <div class="product-body-text">
+                            <div class="product-info-text">
                                 <p>Il nostro Spiedone è un prodotto artigianale realizzato a mano. Ogni pezzo è
-                                    preparato selezionando attentamente tagli di carne suina fresca italiana, alternati
-                                    con verdure di stagione e pancetta.</p>
-                                <div class="product-specs">
-                                    <div class="spec-row">
-                                        <span class="spec-key">Ingredienti</span>
-                                        <span class="spec-val">Pancetta, spalla e salsiccia di suino 100% italiano,
-                                            alloro, sale, spezie</span>
-                                    </div>
-                                    <div class="spec-row">
-                                        <span class="spec-key">Lavorazione</span>
-                                        <span class="spec-val">Artigianale, montaggio a mano</span>
-                                    </div>
-                                </div>
+                                    preparato selezionando attentamente tagli di carne suina fresca 100% italiana,
+                                    alternati con verdure di stagione e pancetta.</p>
+                                <ul class="tech-list">
+                                    <li><strong>Ingredienti</strong> Pancetta, spalla e salsiccia di suino 100%
+                                        italiano, alloro, sale, spezie</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
-                </article>
+                </div>
 
-                <!-- Hamburger -->
-                <article class="product-row product-featured" data-product="hamburger">
-                    <div class="product-row-header" onclick="toggleProduct(this)">
-                        <div class="product-row-left">
+                <!-- Hamburger — featured -->
+                <div class="product-card product-featured" onclick="toggleProductDetails(this)">
+                    <div class="product-header">
+                        <div class="product-header-left">
                             <span class="product-index">04</span>
-                            <div>
-                                <h3 class="product-name">
-                                    Hamburger di Suino
-                                    <span class="badge-new">Novità 2026</span>
-                                </h3>
-                                <p class="product-tagline">Il nuovo Hamburger di Suino, tagli selezionati per un impasto
-                                    esclusivo.</p>
-                            </div>
+                            <h3 class="product-name">
+                                Hamburger di Suino
+                                <span class="badge-new">Novità 2026</span>
+                            </h3>
                         </div>
-                        <button class="product-toggle-btn" aria-label="Espandi">
-                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M3 6L9 12L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                            </svg>
-                        </button>
+                        <span class="toggle-icon">+</span>
                     </div>
-                    <div class="product-row-body">
-                        <div class="product-body-inner">
-                            <div class="product-img-wrap">
+                    <p class="product-preview">Il nuovo Hamburger di Suino, tagli selezionati per un impasto esclusivo.
+                    </p>
+                    <div class="product-details">
+                        <div class="details-content">
+                            <div class="product-image-container">
                                 <img src="img/Hamburger.png" alt="Hamburger di Suino" loading="lazy">
                             </div>
-                            <div class="product-body-text">
-                                <p>Il nuovo Hamburger di Suino è preparato secondo una ricetta esclusiva, con tagli
-                                    pregiati da suini 100% italiani e un pizzico di sale. Sapore autentico e bilanciato,
-                                    pronto per le grigliate estive e la ristorazione.</p>
-                                <div class="product-specs">
-                                    <div class="spec-row">
-                                        <span class="spec-key">Ingredienti</span>
-                                        <span class="spec-val">Carne di suino 100% italiano, sale</span>
-                                    </div>
-                                    <div class="spec-row">
-                                        <span class="spec-key">Disponibile da</span>
-                                        <span class="spec-val">Primavera 2026</span>
-                                    </div>
-                                </div>
+                            <div class="product-info-text">
+                                <p>Il nuovo Hamburger di Suino è preparato con tagli pregiati da suini 100% italiani e
+                                    un pizzico di sale. Sapore autentico e bilanciato, pronto per le grigliate e la
+                                    ristorazione.</p>
+                                <ul class="tech-list">
+                                    <li><strong>Ingredienti</strong> Carne di suino 100% italiano, sale</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
-                </article>
+                </div>
 
                 <!-- Rollè -->
-                <article class="product-row" data-product="rolle">
-                    <div class="product-row-header" onclick="toggleProduct(this)">
-                        <div class="product-row-left">
+                <div class="product-card" onclick="toggleProductDetails(this)">
+                    <div class="product-header">
+                        <div class="product-header-left">
                             <span class="product-index">05</span>
-                            <div>
-                                <h3 class="product-name">Rollè</h3>
-                                <p class="product-tagline">Arrotolato con cura e aromatizzato con erbe dell'Abruzzo.</p>
-                            </div>
+                            <h3 class="product-name">Rollè</h3>
                         </div>
-                        <button class="product-toggle-btn" aria-label="Espandi">
-                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M3 6L9 12L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                            </svg>
-                        </button>
+                        <span class="toggle-icon">+</span>
                     </div>
-                    <div class="product-row-body">
-                        <div class="product-body-inner">
-                            <div class="product-img-wrap">
+                    <p class="product-preview">Arrotolato con cura e aromatizzato con erbe dell'Abruzzo.</p>
+                    <div class="product-details">
+                        <div class="details-content">
+                            <div class="product-image-container">
                                 <img src="img/rolle.png" alt="Rollè" loading="lazy">
                             </div>
-                            <div class="product-body-text">
+                            <div class="product-info-text">
                                 <p>Il Rollè Adriatica è un capolavoro della tradizione gastronomica abruzzese. Ogni
-                                    pezzo è arrotolato artigianalmente con un taglio di carne suina pregiata, farcita
-                                    con erbe spontanee del territorio abruzzese.</p>
-                                <div class="product-specs">
-                                    <div class="spec-row">
-                                        <span class="spec-key">Ingredienti</span>
-                                        <span class="spec-val">Suino 100% italiano, sale, erbe aromatiche, spezie</span>
-                                    </div>
-                                    <div class="spec-row">
-                                        <span class="spec-key">Lavorazione</span>
-                                        <span class="spec-val">Artigianale, preparazione a mano</span>
-                                    </div>
-                                </div>
+                                    pezzo è arrotolato artigianalmente con un taglio di carne suina pregiata 100%
+                                    italiana, farcita con erbe spontanee del territorio.</p>
+                                <ul class="tech-list">
+                                    <li><strong>Ingredienti</strong> Suino 100% italiano, sale, erbe aromatiche, spezie
+                                    </li>
+                                </ul>
                             </div>
                         </div>
                     </div>
-                </article>
+                </div>
 
             </div>
         </div>
@@ -382,10 +315,10 @@
             <div class="contact-grid">
                 <div class="contact-left">
                     <div class="section-label">Contatti</div>
-                    <h2>Lavoriamo insieme</h2>
-                    <p>Per informazioni sui nostri prodotti, preventivi e collaborazioni, contattaci direttamente. Il
-                        nostro team è disponibile nei seguenti orari.</p>
-                    <a href="mailto:info@adriasal.it" class="btn btn-primary">info@adriasal.it</a>
+                    <h2>Contattaci</h2>
+                    <p>Per scoprire i nostri prodotti puoi contattarci liberamente, saremo lieti di fornirti tutte le
+                        informazioni necessarie sulla nostra selezione di carni di qualità.</p>
+                    <a href="mailto:info@adriasal.it" class="btn btn-primary">Scrivici un'email</a>
                 </div>
                 <div class="contact-right">
                     <div class="contact-block">
@@ -426,7 +359,7 @@
         </div>
     </footer>
 
-    <script src="app.js?v=2.0"></script>
+    <script src="app.js?v=2.1"></script>
 </body>
 
 </html>
