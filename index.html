@@ -3,246 +3,430 @@
 
 <head>
     <meta charset="UTF-8">
-    <!-- Verifica Google Search Console -->
     <meta name="google-site-verification" content="BwuHx61WDF7D0PX_9sSHbnNOIKKFhQZxK4EjettSDjk" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Adriatica Salumi: eccellenza abruzzese nelle lavorazioni di carni suine dal 1989. Salsicce, spiedoni e rollè lavorati artigianalmente.">
+        content="Adriatica Salumi: eccellenza abruzzese nelle lavorazioni di carni suine dal 1992. Salsicce, spiedoni e rollè lavorati artigianalmente.">
     <meta name="keywords"
         content="Adriatica Salumi, carni suine fresche, lavorazione carni, Abruzzo, carne italiana, qualità, tradizione">
     <meta name="author" content="Adriatica Salumi srl">
-
-    <!-- TAG CANONICAL: Dice a Google che il sito ufficiale è quello .it -->
     <link rel="canonical" href="https://www.adriasal.it/" />
-
-    <title>Adriatica Salumi | Raffinazione Carni Suine</title>
-
-    <!-- FAVICON -->
+    <title>Adriatica Salumi | Lavorazione Carni Suine dal 1992</title>
     <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=2">
     <link rel="apple-touch-icon" sizes="180x180" href="favicon.png?v=2">
-
-    <!-- OPEN GRAPH (Social & Anteprime) -->
     <meta property="og:title" content="Adriatica Salumi | Eccellenza Abruzzese">
     <meta property="og:description"
-        content="Lavorazione artigianale di carni suine dal 1989. Salsicce, spiedoni e rollè.">
+        content="Lavorazione artigianale di carni suine dal 1992. Salsicce, spiedoni e rollè.">
     <meta property="og:image" content="https://www.adriasal.it/favicon.png">
     <meta property="og:type" content="website">
-
-    <!-- FONTS & CSS (Puliti dai doppioni) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.1">
+    <link rel="stylesheet" href="style.css?v=2.0">
 </head>
+
 <body>
 
-    <div class="tricolore-bar"></div>
-
-    <!-- Contenitore per il paesaggio Abruzzese disegnato -->
-    <div id="landscape-container"></div>
-
-    <header class="hero">
-        <div class="hero-content fade-in">
-            <div class="badge"> Eccellenza abruzzese nella lavorazione di carni suine</div> 
-            <h1>Adriatica<br><span>Salumi</span></h1>
-            <p>Nelle colline Abruzzesi, tra il Gran Sasso e il mar Adriatico ci impegnamo a garantire la massima qualità. <br> Uniamo il rigore della selezione alla purezza della materia prima, esclusivamente fresca e italiana</p>
-            
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-brand">
+                <span class="brand-serif">Adriatica</span>
+                <span class="brand-thin">Salumi</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#storia">Azienda</a></li>
+                <li><a href="#prodotti">Prodotti</a></li>
+                <li><a href="#contatti">Contatti</a></li>
+            </ul>
+            <a href="mailto:info@adriasal.it" class="nav-cta">Scrivici</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-    </header>
+    </nav>
 
-    <div class="container" id="storia">
-        <!-- Sezione Storia -->
-        <section class="storia-section slide-up">
-            <div class="text-block">
-                <h2>La Nostra Storia</h2>
-                <p>Fondata nel 1989, Adriatica Salumi affonda le sue radici in una tradizione familiare che si tramanda da ben tre generazioni nel settore delle lavorazioni di carni suine. Situata nel cuore dell'Abruzzo, la nostra azienda coniuga sapientemente le forti tradizioni regionali con uno sguardo costante all'innovazione.</p>
-                <p>La nostra filosofia è semplice ma potente: per ottenere un prodotto finale genuino e di alta qualità, è fondamentale partire da una materia prima eccellente. Per questo motivo lavoriamo esclusivamente carni fresche provenienti da suini 100% italiani, garantendo <b>tracciabilità, qualità e rispetto per le tradizioni gastronomiche</b> del nostro territorio.</p>
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-inner">
+            <div class="hero-meta">
+                <span class="meta-line"></span>
+                <span class="meta-text">Fondata nel 1992 · Sant'Egidio alla Vibrata, Abruzzo</span>
             </div>
-        </section>
-
-        <!-- Sezione Features -->
-        <section class="features-grid">
-            <div class="feature-card slide-up">
-                <div class="feature-icon">I</div>
-                <h3>100% Suino Italiano</h3>
-                <p>La nostra promessa di qualità inizia dalla scelta: utilizziamo esclusivamente carni selezionate da suini allevati in Italia, garantendo tracciabilità completa.</p>
+            <h1 class="hero-title">
+                Qualità che parte<br>
+                <em>dalla materia prima</em>
+            </h1>
+            <p class="hero-sub">
+                Lavorazione artigianale di carni suine fresche, 100% italiane.<br>
+                Tra il Gran Sasso e il Mar Adriatico, da tre generazioni.
+            </p>
+            <div class="hero-actions">
+                <a href="#prodotti" class="btn btn-primary">Scopri i prodotti</a>
+                <a href="#storia" class="btn btn-ghost">Chi siamo</a>
             </div>
-            <div class="feature-card slide-up" style="transition-delay: 0.1s;">
-                <div class="feature-icon">II</div>
-                <h3>Zero Compromessi</h3>
-                <p>Specializzati in carni fresche. La nostra carne viene lavorata con metodi che esaltano la qualità naturale, preservando il sapore genuino e la tenerezza.</p>
-            </div>
-            <div class="feature-card slide-up" style="transition-delay: 0.2s;">
-                <div class="feature-icon">III</div>
-                <h3>Tradizione e Innovazione</h3>
-                <p>Rispettiamo la tradizione abruzzese, unendo l'esperienza artigianale con tecniche moderne per garantire il miglior prodotto possibile.</p>
-            </div>
-        </section>
-
-        <!-- Sezione Prodotti -->
-        <section id="prodotti" class="product-section slide-up">
-            <div class="section-header">
-                <h2>I Nostri Prodotti</h2>
-                <p>Preferiamo concentrarci su una gamma selezionata di prodotti, lavorati con la massima cura e nel pieno rispetto della materia prima. </p> <p> I più famosi </p>
-            </div>
-            
-            <div class="product-grid">
-                <div class="product-card" onclick="toggleProductDetails(this)">
-                    <div class="product-header">
-                        <h4>Salsiccia Classica</h4>
-                        <span class="toggle-icon">+</span>
-                    </div>
-                    <p class="product-preview">Preparata secondo la tradizione abruzzese con carni di prima scelta.</p>
-                    <div class="product-details">
-                        <div class="details-content">
-                            <div class="product-image-container">
-                                <img src="img/salsicce.png" alt="Salsiccia Classica">
-                            </div>
-                            <div class="product-info-text">
-                                <p>La nostra Salsiccia Classica è preparata secondo l'autentica tradizione abruzzese, utilizzando esclusivamente carni selezionate da suini 100% italiani. L'impasto è arricchito con un mix equilibrato di spezie che ne esaltano il sapore senza coprire la genuinità della carne.</p>
-                                <ul class="tech-list">
-                                    <li><strong>Ingredienti:</strong> Carne di suino 100% italiano, sale, una punta di spezie</li>
-                                    
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-stat-grid">
+                <div class="hero-stat">
+                    <span class="stat-num">1992</span>
+                    <span class="stat-label">Anno di fondazione</span>
                 </div>
-                
-                <div class="product-card" onclick="toggleProductDetails(this)">
-                    <div class="product-header">
-                        <h4>Salsiccia Sale e Pepe</h4>
-                        <span class="toggle-icon">+</span>
-                    </div>
-                    <p class="product-preview">Una variante saporita con speziatura semplice ma d'effetto.</p>
-                    <div class="product-details">
-                        <div class="details-content">
-                            <div class="product-image-container">
-                                <img src="img/salsicceOasi.png" alt="Salsiccia Sale e Pepe">
-                            </div>
-                            <div class="product-info-text">
-                                <p>La Salsiccia Sale e Pepe è la scelta perfetta per chi ama i sapori puliti ed essenziali. Realizzata con tagli pregiati di carne suina italiana, viene aromatizzata semplicemente con sale marino e una generosa dose di pepe nero macinato fresco.</p>
-                                <ul class="tech-list">
-                                    <li><strong>Ingredienti:</strong> Carne di suino 100% italiano, sale marino, pepe nero</li>
-                                    
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+                <div class="hero-stat">
+                    <span class="stat-num">3</span>
+                    <span class="stat-label">Generazioni</span>
                 </div>
-
-                <div class="product-card" onclick="toggleProductDetails(this)">
-                    <div class="product-header">
-                        <h4>Spiedone</h4>
-                        <span class="toggle-icon">+</span>
-                    </div>
-                    <p class="product-preview">Tagliato e preparato a mano, ideale per le grigliate.</p>
-                    <div class="product-details">
-                        <div class="details-content">
-                            <div class="product-image-container">
-                                <img src="img/Spiedoni.png" alt="Spiedone">
-                            </div>
-                            <div class="product-info-text">
-                                <p>Il nostro Spiedone è un prodotto artigianale realizzato a mano dai nostri maestri macellai. Creiamo ogni pezzo selezionando attentamente tagli di carne suina fresca italiana, alternati con verdure di stagione e pancetta.</p>
-                                <ul class="tech-list">
-                                    <li><strong>Ingredienti:</strong> Pancetta, spalla e salsiccia di suino 100% italiano, alloro, sale, spezie</li>
-                                    
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+                <div class="hero-stat">
+                    <span class="stat-num">100%</span>
+                    <span class="stat-label">Suino italiano</span>
                 </div>
-
-                <div class="product-grid">
-                    <div class="product-card product-highlight" onclick="toggleProductDetails(this)">
-                        <div class="product-header">
-                            <h4>Hamburger di Suino <span class="badge-new">Novità 2026</span></h4>
-                            <span class="toggle-icon">+</span>
-                        </div>
-                        <p class="product-preview">Il nuovo Hamburger di Suino, tagli selezionati per un impasto esclusivo</p>
-                        <div class="product-details">
-                            <div class="details-content">
-                                <div class="product-image-container">
-                                    <img src="img/Hamburger.png" alt="Hamburger di Suino">
-                                </div>
-                                <div class="product-info-text">
-                                    <p>Il nostro nuovo Hamburger di Suino è preparato secondo una ricetta esclusiva, utilizzando
-                                        tagli pregiati da suini 100% italiani e un pizzico di sale. Sapore autentico e bilanciato.</p>
-                                    <ul class="tech-list">
-                                        <li><strong>Ingredienti:</strong> Carne di suino 100% italiano e sale</li>
-                
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                <div class="product-card" onclick="toggleProductDetails(this)">
-                    <div class="product-header">
-                        <h4>Rollè</h4>
-                        <span class="toggle-icon">+</span>
-                    </div>
-                    <p class="product-preview">Arrotolato con cura e aromatizzato con erbe dell'Abruzzo.</p>
-                    <div class="product-details">
-                        <div class="details-content">
-                            <div class="product-image-container">
-                                <img src="img/rolle.png" alt="Rollè">
-                            </div>
-                            <div class="product-info-text">
-                                <p>Il Rollè Adriatica è un capolavoro della tradizione gastronomica abruzzese. Realizziamo ogni pezzo arrotolando sapientemente un taglio di carne suina pregiata farcita con un ripieno aromatizzato a base di erbe spontanee del nostro territorio.</p>
-                                <ul class="tech-list">
-                                    <li><strong>Ingredienti:</strong> Suino 100% italiano, sale, spezie</li>
-                                    
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+                <div class="hero-stat">
+                    <span class="stat-num">0</span>
+                    <span class="stat-label">Compromessi</span>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
+
+    <!-- TRICOLORE ACCENT -->
+    <div class="tricolore-divider">
+        <span class="tc-green"></span>
+        <span class="tc-white"></span>
+        <span class="tc-red"></span>
     </div>
 
-    <!-- Sezione Contatti -->
-    <section class="contact-section slide-up">
+    <!-- STORIA -->
+    <section class="section section-storia" id="storia">
         <div class="container">
-            <div class="contact-grid">
-                <div class="contact-text">
-                    <h2>Contattaci</h2>
-                    <p>Per scoprire i nostri prodotti puoi contattarci liberamente, saremo lieti di fornirti tutte le informazioni necessarie sulla nostra selezione di carni di qualità.</p>
-                    <a href="mailto:info@adriasal.it" class="cta-button outline">Scrivici un'email</a>
+            <div class="section-label">L'azienda</div>
+            <div class="storia-grid">
+                <div class="storia-text">
+                    <h2>La Nostra Storia</h2>
+                    <p>Fondata nel 1992, Adriatica Salumi affonda le sue radici in una tradizione familiare che si
+                        tramanda da tre generazioni nel settore delle lavorazioni di carni suine. Situata nel cuore
+                        dell'Abruzzo, l'azienda coniuga le forti tradizioni regionali con un approccio costantemente
+                        orientato alla qualità.</p>
+                    <p>La nostra filosofia è semplice: per ottenere un prodotto finale genuino e di alta qualità, è
+                        fondamentale partire da una materia prima eccellente. Lavoriamo esclusivamente carni fresche da
+                        suini 100% italiani, garantendo tracciabilità completa, qualità certificata e rispetto delle
+                        tradizioni gastronomiche del territorio.</p>
                 </div>
-                <div class="contact-data">
-                    <div class="data-group">
-                        <h5>Sede</h5>
-                        <p>Via Pascal 16<br>64016 Sant'Egidio alla Vibrata (TE)<br>Abruzzo, Italia</p>
+                <div class="storia-pillars">
+                    <div class="pillar">
+                        <div class="pillar-number">I</div>
+                        <div class="pillar-content">
+                            <h4>Tracciabilità totale</h4>
+                            <p>Filiera corta, materia prima certificata. Ogni taglio è tracciato dalla selezione alla
+                                consegna.</p>
+                        </div>
                     </div>
-                    <div class="data-group">
-                        <h5>Recapiti & Orari</h5>
-                        <p>Tel: 0861 842494<br>Email: info@adriasal.it<br>Lun-Ven: 8:30-12:00, 14:30-16:00</p>
+                    <div class="pillar">
+                        <div class="pillar-number">II</div>
+                        <div class="pillar-content">
+                            <h4>Solo carni fresche</h4>
+                            <p>Zero conservanti, zero compromessi. La freschezza della materia prima è il nostro
+                                standard.</p>
+                        </div>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-number">III</div>
+                        <div class="pillar-content">
+                            <h4>Tradizione e metodo</h4>
+                            <p>L'esperienza artigianale di tre generazioni, applicata con rigore e metodo moderno.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-flex">
-            <div class="brand">
-                <h4>Adriatica Salumi</h4>
-                <p>L'eccellenza abruzzese dal 1989.</p>
+    <!-- PRODOTTI -->
+    <section class="section section-prodotti" id="prodotti">
+        <div class="container">
+            <div class="section-label">Gamma prodotti</div>
+            <div class="prodotti-header">
+                <h2>I Nostri Prodotti</h2>
+                <p>Una selezione rigorosa, lavorata con cura e nel pieno rispetto della materia prima.</p>
             </div>
-            <div class="legal">
-                <p>&copy; 2023 Adriatica Salumi srl - P.IVA 00723510673</p>
-                <p>Tutti i diritti riservati.</p>
+
+            <div class="product-list">
+
+                <!-- Salsiccia Classica -->
+                <article class="product-row" data-product="salsiccia-classica">
+                    <div class="product-row-header" onclick="toggleProduct(this)">
+                        <div class="product-row-left">
+                            <span class="product-index">01</span>
+                            <div>
+                                <h3 class="product-name">Salsiccia Classica</h3>
+                                <p class="product-tagline">Preparata secondo la tradizione abruzzese con carni di prima
+                                    scelta.</p>
+                            </div>
+                        </div>
+                        <button class="product-toggle-btn" aria-label="Espandi">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 6L9 12L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="product-row-body">
+                        <div class="product-body-inner">
+                            <div class="product-img-wrap">
+                                <img src="img/salsicce.png" alt="Salsiccia Classica" loading="lazy">
+                            </div>
+                            <div class="product-body-text">
+                                <p>La nostra Salsiccia Classica è preparata secondo l'autentica tradizione abruzzese,
+                                    utilizzando esclusivamente carni selezionate da suini 100% italiani. L'impasto è
+                                    arricchito con un mix equilibrato di spezie che esaltano il sapore senza coprire la
+                                    genuinità della carne.</p>
+                                <div class="product-specs">
+                                    <div class="spec-row">
+                                        <span class="spec-key">Ingredienti</span>
+                                        <span class="spec-val">Carne di suino 100% italiano, sale, spezie</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Origine</span>
+                                        <span class="spec-val">Suino italiano certificato</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Salsiccia Sale e Pepe -->
+                <article class="product-row" data-product="sale-pepe">
+                    <div class="product-row-header" onclick="toggleProduct(this)">
+                        <div class="product-row-left">
+                            <span class="product-index">02</span>
+                            <div>
+                                <h3 class="product-name">Salsiccia Sale e Pepe</h3>
+                                <p class="product-tagline">Una variante saporita con speziatura semplice ma d'effetto.
+                                </p>
+                            </div>
+                        </div>
+                        <button class="product-toggle-btn" aria-label="Espandi">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 6L9 12L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="product-row-body">
+                        <div class="product-body-inner">
+                            <div class="product-img-wrap">
+                                <img src="img/salsicceOasi.png" alt="Salsiccia Sale e Pepe" loading="lazy">
+                            </div>
+                            <div class="product-body-text">
+                                <p>La Salsiccia Sale e Pepe è la scelta perfetta per chi ama i sapori puliti ed
+                                    essenziali. Realizzata con tagli pregiati di carne suina italiana, viene
+                                    aromatizzata semplicemente con sale marino e pepe nero macinato fresco.</p>
+                                <div class="product-specs">
+                                    <div class="spec-row">
+                                        <span class="spec-key">Ingredienti</span>
+                                        <span class="spec-val">Carne di suino 100% italiano, sale marino, pepe
+                                            nero</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Origine</span>
+                                        <span class="spec-val">Suino italiano certificato</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Spiedone -->
+                <article class="product-row" data-product="spiedone">
+                    <div class="product-row-header" onclick="toggleProduct(this)">
+                        <div class="product-row-left">
+                            <span class="product-index">03</span>
+                            <div>
+                                <h3 class="product-name">Spiedone</h3>
+                                <p class="product-tagline">Tagliato e preparato a mano, ideale per le grigliate.</p>
+                            </div>
+                        </div>
+                        <button class="product-toggle-btn" aria-label="Espandi">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 6L9 12L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="product-row-body">
+                        <div class="product-body-inner">
+                            <div class="product-img-wrap">
+                                <img src="img/Spiedoni.png" alt="Spiedone" loading="lazy">
+                            </div>
+                            <div class="product-body-text">
+                                <p>Il nostro Spiedone è un prodotto artigianale realizzato a mano. Ogni pezzo è
+                                    preparato selezionando attentamente tagli di carne suina fresca italiana, alternati
+                                    con verdure di stagione e pancetta.</p>
+                                <div class="product-specs">
+                                    <div class="spec-row">
+                                        <span class="spec-key">Ingredienti</span>
+                                        <span class="spec-val">Pancetta, spalla e salsiccia di suino 100% italiano,
+                                            alloro, sale, spezie</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Lavorazione</span>
+                                        <span class="spec-val">Artigianale, montaggio a mano</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Hamburger -->
+                <article class="product-row product-featured" data-product="hamburger">
+                    <div class="product-row-header" onclick="toggleProduct(this)">
+                        <div class="product-row-left">
+                            <span class="product-index">04</span>
+                            <div>
+                                <h3 class="product-name">
+                                    Hamburger di Suino
+                                    <span class="badge-new">Novità 2026</span>
+                                </h3>
+                                <p class="product-tagline">Il nuovo Hamburger di Suino, tagli selezionati per un impasto
+                                    esclusivo.</p>
+                            </div>
+                        </div>
+                        <button class="product-toggle-btn" aria-label="Espandi">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 6L9 12L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="product-row-body">
+                        <div class="product-body-inner">
+                            <div class="product-img-wrap">
+                                <img src="img/Hamburger.png" alt="Hamburger di Suino" loading="lazy">
+                            </div>
+                            <div class="product-body-text">
+                                <p>Il nuovo Hamburger di Suino è preparato secondo una ricetta esclusiva, con tagli
+                                    pregiati da suini 100% italiani e un pizzico di sale. Sapore autentico e bilanciato,
+                                    pronto per le grigliate estive e la ristorazione.</p>
+                                <div class="product-specs">
+                                    <div class="spec-row">
+                                        <span class="spec-key">Ingredienti</span>
+                                        <span class="spec-val">Carne di suino 100% italiano, sale</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Disponibile da</span>
+                                        <span class="spec-val">Primavera 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Rollè -->
+                <article class="product-row" data-product="rolle">
+                    <div class="product-row-header" onclick="toggleProduct(this)">
+                        <div class="product-row-left">
+                            <span class="product-index">05</span>
+                            <div>
+                                <h3 class="product-name">Rollè</h3>
+                                <p class="product-tagline">Arrotolato con cura e aromatizzato con erbe dell'Abruzzo.</p>
+                            </div>
+                        </div>
+                        <button class="product-toggle-btn" aria-label="Espandi">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 6L9 12L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="product-row-body">
+                        <div class="product-body-inner">
+                            <div class="product-img-wrap">
+                                <img src="img/rolle.png" alt="Rollè" loading="lazy">
+                            </div>
+                            <div class="product-body-text">
+                                <p>Il Rollè Adriatica è un capolavoro della tradizione gastronomica abruzzese. Ogni
+                                    pezzo è arrotolato artigianalmente con un taglio di carne suina pregiata, farcita
+                                    con erbe spontanee del territorio abruzzese.</p>
+                                <div class="product-specs">
+                                    <div class="spec-row">
+                                        <span class="spec-key">Ingredienti</span>
+                                        <span class="spec-val">Suino 100% italiano, sale, erbe aromatiche, spezie</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-key">Lavorazione</span>
+                                        <span class="spec-val">Artigianale, preparazione a mano</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section class="section section-contatti" id="contatti">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-left">
+                    <div class="section-label">Contatti</div>
+                    <h2>Lavoriamo insieme</h2>
+                    <p>Per informazioni sui nostri prodotti, preventivi e collaborazioni, contattaci direttamente. Il
+                        nostro team è disponibile nei seguenti orari.</p>
+                    <a href="mailto:info@adriasal.it" class="btn btn-primary">info@adriasal.it</a>
+                </div>
+                <div class="contact-right">
+                    <div class="contact-block">
+                        <div class="contact-item">
+                            <span class="contact-label">Sede operativa</span>
+                            <span class="contact-value">Via Pascal 16<br>64016 Sant'Egidio alla Vibrata (TE)<br>Abruzzo,
+                                Italia</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Telefono</span>
+                            <span class="contact-value"><a href="tel:+390861842494">0861 842494</a></span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Email</span>
+                            <span class="contact-value"><a href="mailto:info@adriasal.it">info@adriasal.it</a></span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Orari ufficio</span>
+                            <span class="contact-value">Lun–Ven: 8:30–12:00, 14:30–16:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-serif">Adriatica</span><span class="brand-thin"> Salumi</span>
+                <p>L'eccellenza abruzzese dal 1992.</p>
+            </div>
+            <div class="footer-legal">
+                <p>© 2024 Adriatica Salumi S.r.l.</p>
+                <p>P.IVA 00723510673 — Tutti i diritti riservati.</p>
             </div>
         </div>
     </footer>
 
-    <script src="app.js?v=1.1"></script>
+    <script src="app.js?v=2.0"></script>
 </body>
 
 </html>
