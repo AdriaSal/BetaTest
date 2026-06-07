@@ -20,6 +20,21 @@ document.addEventListener('DOMContentLoaded', () => {
             a.addEventListener('click', () => navLinks.classList.remove('open'))
         );
     }
+
+    const heroCarousel = document.querySelector('.hero-carousel');
+
+    if (heroCarousel) {
+        heroCarousel.addEventListener('click', event => {
+            if (!window.matchMedia('(hover: none)').matches) return;
+
+            event.stopPropagation();
+            heroCarousel.classList.toggle('caption-visible');
+        });
+
+        document.addEventListener('click', () => {
+            heroCarousel.classList.remove('caption-visible');
+        });
+    }
 });
 
 /**

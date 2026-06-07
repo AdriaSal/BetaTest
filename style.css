@@ -212,11 +212,11 @@ body {
 .hero {
     min-height: 100vh;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 390px);
-    gap: clamp(36px, 6vw, 84px);
+    grid-template-columns: minmax(0, 0.9fr) minmax(430px, 0.95fr);
+    gap: clamp(28px, 4vw, 64px);
     align-items: center;
     padding: calc(var(--nav-h) + 60px) 40px 80px;
-    max-width: var(--max-w);
+    max-width: 1280px;
     margin: 0 auto;
 }
 
@@ -279,12 +279,21 @@ body {
 
 .hero-carousel {
     position: relative;
-    height: min(68vh, 560px);
-    min-height: 420px;
+    height: min(78vh, 720px);
+    min-height: 600px;
+    width: min(48vw, 680px);
+    justify-self: end;
+    margin-right: -40px;
     overflow: hidden;
-    border-left: 1px solid var(--border-mid);
-    border-right: 1px solid var(--border);
     isolation: isolate;
+    -webkit-mask-image:
+        linear-gradient(90deg, transparent 0, #000 13%, #000 87%, transparent 100%),
+        linear-gradient(180deg, transparent 0, #000 11%, #000 89%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(90deg, transparent 0, #000 13%, #000 87%, transparent 100%),
+        linear-gradient(180deg, transparent 0, #000 11%, #000 89%, transparent 100%);
+    mask-composite: intersect;
 }
 
 .hero-carousel::before,
@@ -300,26 +309,33 @@ body {
 
 .hero-carousel::before {
     top: 0;
-    background: linear-gradient(180deg, var(--bg), rgba(15, 15, 15, 0));
+    background: linear-gradient(180deg, var(--bg) 4%, rgba(15, 15, 15, 0));
 }
 
 .hero-carousel::after {
     bottom: 0;
-    background: linear-gradient(0deg, var(--bg), rgba(15, 15, 15, 0));
+    background: linear-gradient(0deg, var(--bg) 4%, rgba(15, 15, 15, 0));
 }
 
 .hero-carousel-track {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    animation: heroCarouselY 24s linear infinite;
+    position: relative;
+    height: 100%;
 }
 
 .hero-slide {
-    position: relative;
-    height: 245px;
+    position: absolute;
+    inset: 0;
     overflow: hidden;
-    background: var(--bg-card);
+    opacity: 0;
+    animation: heroFade 18s ease-in-out infinite;
+}
+
+.hero-slide:nth-child(2) {
+    animation-delay: 6s;
+}
+
+.hero-slide:nth-child(3) {
+    animation-delay: 12s;
 }
 
 .hero-slide img {
@@ -327,8 +343,9 @@ body {
     height: 100%;
     display: block;
     object-fit: cover;
-    filter: brightness(0.42) contrast(1.08) saturate(0.85);
-    transform: scale(1.03);
+    filter: brightness(0.42) contrast(1.08) saturate(0.86);
+    transform: scale(1.04);
+    animation: heroImageDrift 18s ease-in-out infinite;
 }
 
 .hero-slide::after {
@@ -336,40 +353,68 @@ body {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(180deg, rgba(15, 15, 15, 0.12), rgba(15, 15, 15, 0.66)),
-        linear-gradient(90deg, rgba(15, 15, 15, 0.54), rgba(15, 15, 15, 0.05));
+        radial-gradient(circle at center, rgba(15, 15, 15, 0) 38%, rgba(15, 15, 15, 0.48) 100%),
+        linear-gradient(90deg, rgba(15, 15, 15, 0.72), rgba(15, 15, 15, 0.1) 46%, rgba(15, 15, 15, 0.52)),
+        linear-gradient(180deg, rgba(15, 15, 15, 0.18), rgba(15, 15, 15, 0.62));
 }
 
 .hero-slide figcaption {
     position: absolute;
-    left: 22px;
-    bottom: 20px;
+    left: 28px;
+    right: 28px;
+    bottom: 34px;
     z-index: 1;
-    max-width: calc(100% - 44px);
+    max-width: 320px;
+    padding-left: 16px;
+    border-left: 2px solid var(--gold);
     color: var(--text);
     font-size: 0.78rem;
-    font-weight: 400;
-    letter-spacing: 0.13em;
-    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    line-height: 1.45;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
     text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
 }
 
 .hero-slide figcaption::before {
-    content: '';
-    display: block;
-    width: 28px;
-    height: 1px;
-    margin-bottom: 10px;
-    background: var(--gold);
+    content: none;
 }
 
-@keyframes heroCarouselY {
-    from {
-        transform: translateY(0);
+.hero-carousel:hover .hero-slide figcaption,
+.hero-carousel.caption-visible .hero-slide figcaption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes heroFade {
+    0%,
+    8%,
+    31% {
+        opacity: 1;
     }
 
-    to {
-        transform: translateY(calc(-50% - 9px));
+    42%,
+    92% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes heroImageDrift {
+    0%,
+    100% {
+        transform: scale(1.04);
+    }
+
+    50% {
+        transform: scale(1.08);
     }
 }
 
@@ -408,6 +453,19 @@ body {
     background: var(--bg-hover);
 }
 
+@media (max-width: 1024px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(340px, 44vw);
+        max-width: var(--max-w);
+    }
+
+    .hero-carousel {
+        width: 100%;
+        min-height: 520px;
+        margin-right: 0;
+    }
+}
+
 @media (max-width: 768px) {
     .hero {
         grid-template-columns: 1fr;
@@ -421,10 +479,9 @@ body {
     }
 
     .hero-carousel {
-        height: 235px;
-        min-height: 235px;
-        border-left: 0;
-        border-right: 0;
+        width: 100%;
+        height: 320px;
+        min-height: 320px;
     }
 
     .hero-carousel::before,
@@ -447,31 +504,30 @@ body {
     }
 
     .hero-carousel-track {
-        flex-direction: row;
-        width: max-content;
-        animation-name: heroCarouselX;
+        height: 100%;
     }
 
     .hero-slide {
-        width: min(74vw, 310px);
-        height: 235px;
-        flex: 0 0 auto;
-    }
-}
-
-@keyframes heroCarouselX {
-    from {
-        transform: translateX(0);
+        inset: 0;
     }
 
-    to {
-        transform: translateX(calc(-50% - 9px));
+    .hero-slide figcaption {
+        left: 20px;
+        right: 20px;
+        bottom: 24px;
+        max-width: 260px;
+        font-size: 0.72rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-carousel-track {
+    .hero-slide,
+    .hero-slide img {
         animation: none;
+    }
+
+    .hero-slide:first-child {
+        opacity: 1;
     }
 }
 
