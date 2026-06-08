@@ -98,95 +98,143 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const gesture = document.querySelector('.section-gesture .image-pair');
-    const gestureFrames = gesture ? Array.from(gesture.querySelectorAll('.image-frame')) : [];
-    const gestureCaption = gesture ? gesture.querySelector('.gesture-caption') : null;
+    const gestureTrack = gesture ? gesture.querySelector('.gesture-track') : null;
+    const realGestureSlides = gestureTrack ? Array.from(gestureTrack.querySelectorAll('.gesture-slide')) : [];
 
-    if (gesture && gestureFrames.length && gestureCaption) {
-        let gestureIndex = 0;
-        let captionLocked = false;
-        let pointerInside = false;
+    if (gestureTrack && realGestureSlides.length) {
+        const realCount = realGestureSlides.length;
+        const hasLoop = realCount > 1;
+        let realIndex = 0;
+        let bufferIndex = hasLoop ? 1 : 0;
+        let transitionFallbackTimer;
+        let isGestureAnimating = false;
+        let queuedGestureDirection = 0;
+        let pointerStartX = 0;
+        let isDraggingGesture = false;
+        const prevButton = gesture.querySelector('[data-gesture-prev]');
+        const nextButton = gesture.querySelector('[data-gesture-next]');
+        const gestureCaptions = Array.from(gesture.querySelectorAll('.gesture-caption'));
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const shouldPauseGesture = () => captionLocked || pointerInside || gesture.classList.contains('caption-visible');
+        const gestureTransitionFallbackMs = 1700;
 
-        const setGestureCaption = frame => {
-            gestureCaption.textContent = frame.dataset.caption || '';
-        };
+        realGestureSlides.forEach((slide, slideIndex) => {
+            slide.dataset.slideIndex = String(slideIndex);
+        });
 
-        const setActiveGestureFrame = index => {
-            gestureIndex = index % gestureFrames.length;
+        if (hasLoop) {
+            const firstClone = realGestureSlides[0].cloneNode(true);
+            const lastClone = realGestureSlides[realCount - 1].cloneNode(true);
 
-            gestureFrames.forEach((frame, frameIndex) => {
-                frame.classList.toggle('is-active', frameIndex === gestureIndex);
-            });
-
-            setGestureCaption(gestureFrames[gestureIndex]);
-        };
-
-        const openCaption = locked => {
-            captionLocked = locked || captionLocked;
-            gesture.classList.add('caption-visible');
-            gesture.setAttribute('aria-expanded', 'true');
-        };
-
-        const closeCaption = () => {
-            if (captionLocked || pointerInside) return;
-
-            gesture.classList.remove('caption-visible');
-            gesture.setAttribute('aria-expanded', 'false');
-        };
-
-        gesture.classList.add('gesture-ready');
-        setActiveGestureFrame(0);
-
-        if (!reduceMotion && gestureFrames.length > 1) {
-            window.setInterval(() => {
-                if (shouldPauseGesture()) return;
-
-                setActiveGestureFrame(gestureIndex + 1);
-            }, 6000);
+            firstClone.dataset.slideIndex = '0';
+            lastClone.dataset.slideIndex = String(realCount - 1);
+            firstClone.setAttribute('aria-hidden', 'true');
+            lastClone.setAttribute('aria-hidden', 'true');
+            gestureTrack.prepend(lastClone);
+            gestureTrack.append(firstClone);
         }
 
-        gesture.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'touch') return;
+        const renderGesture = () => {
+            gestureTrack.style.transform = `translate3d(${-bufferIndex * 100}%, 0, 0)`;
 
-            pointerInside = true;
-            openCaption(false);
-        });
+            gestureCaptions.forEach((caption, captionIndex) => {
+                caption.classList.toggle('is-active', captionIndex === realIndex);
+            });
+        };
 
-        gesture.addEventListener('pointerleave', event => {
-            if (event.pointerType === 'touch') return;
+        const jumpGestureBuffer = index => {
+            bufferIndex = index;
+            gestureTrack.classList.add('is-jumping');
+            renderGesture();
+            gestureTrack.offsetHeight;
+            gestureTrack.classList.remove('is-jumping');
+        };
 
-            pointerInside = false;
-            closeCaption();
-        });
+        const finishGestureTransition = () => {
+            window.clearTimeout(transitionFallbackTimer);
+            transitionFallbackTimer = undefined;
 
-        gesture.addEventListener('focus', () => {
-            pointerInside = true;
-            openCaption(false);
-        });
-
-        gesture.addEventListener('blur', () => {
-            pointerInside = false;
-            closeCaption();
-        });
-
-        gesture.addEventListener('click', () => {
-            captionLocked = !captionLocked;
-
-            if (captionLocked) {
-                openCaption(true);
-            } else {
-                gesture.classList.remove('caption-visible');
-                gesture.setAttribute('aria-expanded', 'false');
+            if (bufferIndex === 0) {
+                jumpGestureBuffer(realCount);
+            } else if (bufferIndex === realCount + 1) {
+                jumpGestureBuffer(1);
             }
+
+            isGestureAnimating = false;
+
+            if (queuedGestureDirection) {
+                const nextDirection = queuedGestureDirection;
+                queuedGestureDirection = 0;
+                window.requestAnimationFrame(() => moveGesture(nextDirection));
+            }
+        };
+
+        const moveGesture = (direction, shouldQueue = true) => {
+            if (!hasLoop) return;
+
+            if (isGestureAnimating) {
+                if (shouldQueue) {
+                    queuedGestureDirection = direction;
+                }
+
+                return;
+            }
+
+            realIndex = (realIndex + direction + realCount) % realCount;
+            bufferIndex += direction;
+
+            if (reduceMotion) {
+                jumpGestureBuffer(realIndex + 1);
+                return;
+            }
+
+            isGestureAnimating = true;
+            renderGesture();
+            transitionFallbackTimer = window.setTimeout(finishGestureTransition, gestureTransitionFallbackMs);
+        };
+
+        const handleManualGestureMove = direction => {
+            moveGesture(direction);
+        };
+
+        prevButton?.addEventListener('click', () => {
+            handleManualGestureMove(-1);
         });
 
-        gesture.addEventListener('keydown', event => {
-            if (event.key !== 'Enter' && event.key !== ' ') return;
-
-            event.preventDefault();
-            gesture.click();
+        nextButton?.addEventListener('click', () => {
+            handleManualGestureMove(1);
         });
+
+        gestureTrack.addEventListener('transitionend', event => {
+            if (event.propertyName !== 'transform' || !hasLoop) return;
+
+            finishGestureTransition();
+        });
+
+        gestureTrack.addEventListener('pointerdown', event => {
+            if (isGestureAnimating) return;
+
+            pointerStartX = event.clientX;
+            isDraggingGesture = true;
+            gestureTrack.setPointerCapture?.(event.pointerId);
+        });
+
+        gestureTrack.addEventListener('pointerup', event => {
+            if (!isDraggingGesture) return;
+
+            const deltaX = event.clientX - pointerStartX;
+
+            if (Math.abs(deltaX) > 42) {
+                moveGesture(deltaX < 0 ? 1 : -1);
+            }
+
+            isDraggingGesture = false;
+        });
+
+        gestureTrack.addEventListener('pointercancel', () => {
+            isDraggingGesture = false;
+        });
+
+        jumpGestureBuffer(bufferIndex);
     }
 
     if (navbar) {
@@ -273,13 +321,5 @@ window.toggleProductDetails = function toggleProductDetails(card) {
 
     if (!wasActive) {
         card.classList.add('active');
-
-        setTimeout(() => {
-            const offsetTop = card.getBoundingClientRect().top;
-
-            if (offsetTop < 82) {
-                window.scrollBy({ top: offsetTop - 92, behavior: 'smooth' });
-            }
-        }, 80);
     }
 };

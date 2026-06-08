@@ -52,7 +52,7 @@
     <link rel="preload" as="image" href="img/view/preparazionerolle.png" fetchpriority="high">
     <link rel="preload" as="image" href="img/view/tagliosalsiccia.png">
     <link rel="preload" as="image" href="img/view/selezionequalita.png">
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=14">
 </head>
 
 <body>
@@ -132,14 +132,27 @@
                         È qui che la materia prima prende forma e diventa un prodotto riconoscibile.
                     </p>
                 </div>
-                <div class="image-pair" tabindex="0" role="button" aria-expanded="false" aria-label="Mostra il dettaglio della lavorazione">
-                    <figure class="image-frame image-frame-large" data-caption="La preparazione del roll&egrave; di suino nasce da esperienza e cura dei dettagli: un piatto pronto per il forno, ricco e gustoso.">
-                        <img src="img/view/preparazionerolle.png" alt="Preparazione manuale del rolle" loading="lazy">
-                    </figure>
-                    <figure class="image-frame image-frame-small" data-caption="L'attenzione ai dettagli guida la preparazione di uno dei prodotti di punta: lo spiedone di carne, con tutti i suoi componenti tagliati a mano.">
-                        <img src="img/view/tagliosalsiccia.png" alt="Taglio e lavorazione delle salsicce" loading="lazy">
-                    </figure>
-                    <p class="gesture-caption" aria-live="polite"></p>
+                <div class="image-pair gesture-carousel" aria-label="Dettagli della lavorazione">
+                    <div class="gesture-viewport">
+                        <div class="gesture-track">
+                            <figure class="gesture-slide">
+                                <img src="img/view/preparazionerolle.png" alt="Preparazione manuale del rolle" loading="lazy">
+                            </figure>
+                            <figure class="gesture-slide">
+                                <img src="img/view/tagliosalsiccia.png" alt="Taglio e lavorazione delle salsicce" loading="lazy">
+                            </figure>
+                        </div>
+                        <button type="button" class="gesture-control gesture-control-prev" data-gesture-prev aria-label="Immagine precedente">&lsaquo;</button>
+                        <button type="button" class="gesture-control gesture-control-next" data-gesture-next aria-label="Immagine successiva">&rsaquo;</button>
+                    </div>
+                    <div class="gesture-captions" aria-live="polite">
+                        <p class="gesture-caption is-active">
+                            La preparazione del roll&egrave; di suino nasce da esperienza e cura dei dettagli: un piatto pronto per il forno, ricco e gustoso.
+                        </p>
+                        <p class="gesture-caption">
+                            L'attenzione ai dettagli guida la preparazione di uno dei prodotti di punta: lo spiedone di carne, con tutti i suoi componenti tagliati a mano.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -424,7 +437,7 @@
         <button type="button" id="cookie-accept">OK</button>
     </div>
 
-    <script src="app.js?v=9"></script>
+    <script src="app.js?v=14"></script>
 </body>
 
 </html>
