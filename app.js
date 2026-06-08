@@ -11,12 +11,75 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelector('.nav-links');
 
     if (toggle && navLinks) {
+        const closeMenu = () => {
+            navLinks.classList.remove('open');
+            toggle.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+        };
+
+        const openMenu = () => {
+            navLinks.classList.add('open');
+            toggle.classList.add('open');
+            toggle.setAttribute('aria-expanded', 'true');
+        };
+
+        toggle.setAttribute('aria-expanded', 'false');
+
         toggle.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
+            if (navLinks.classList.contains('open')) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
         });
 
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => navLinks.classList.remove('open'));
+            link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('click', event => {
+            if (!navLinks.classList.contains('open')) return;
+            if (navLinks.contains(event.target) || toggle.contains(event.target)) return;
+
+            closeMenu();
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                closeMenu();
+            }
+        });
+
+        window.addEventListener('hashchange', closeMenu);
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 920) {
+                closeMenu();
+            }
+        });
+    }
+
+    const animatedImages = document.querySelectorAll('.section-gesture .image-frame');
+
+    if (animatedImages.length) {
+        if (!('IntersectionObserver' in window)) {
+            animatedImages.forEach(image => image.classList.add('is-visible'));
+            return;
+        }
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, {
+            threshold: 0.28,
+            rootMargin: '0px 0px -8% 0px'
+        });
+
+        animatedImages.forEach(image => {
+            observer.observe(image);
         });
     }
 });
