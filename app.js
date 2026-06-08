@@ -82,6 +82,23 @@ document.addEventListener('DOMContentLoaded', () => {
             observer.observe(image);
         });
     }
+
+    const cookieNotice = document.getElementById('cookie-notice');
+    const cookieAccept = document.getElementById('cookie-accept');
+    const cookieStorageKey = 'adriaticaCookieNoticeAccepted';
+
+    if (cookieNotice && cookieAccept && localStorage.getItem(cookieStorageKey) !== '1') {
+        cookieNotice.hidden = false;
+
+        cookieAccept.addEventListener('click', () => {
+            localStorage.setItem(cookieStorageKey, '1');
+            cookieNotice.classList.add('is-hidden');
+
+            setTimeout(() => {
+                cookieNotice.hidden = true;
+            }, 220);
+        });
+    }
 });
 
 window.toggleProductDetails = function toggleProductDetails(card) {

@@ -792,8 +792,113 @@ a {
     font-size: 0.78rem;
 }
 
+.footer-legal a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.footer-legal a:hover {
+    color: var(--gold);
+}
+
 .footer-legal {
     text-align: right;
+}
+
+.cookie-notice {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: min(calc(100% - 32px), 720px);
+    padding: 12px 14px 12px 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: rgba(16, 16, 14, 0.92);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.34);
+    color: var(--muted);
+    transform: translateX(-50%);
+    backdrop-filter: blur(14px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.cookie-notice[hidden] {
+    display: none;
+}
+
+.cookie-notice.is-hidden {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+}
+
+.cookie-notice p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+.cookie-notice a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.cookie-notice button {
+    flex: 0 0 auto;
+    min-width: 48px;
+    min-height: 34px;
+    border: 1px solid rgba(193, 154, 99, 0.45);
+    border-radius: var(--radius);
+    background: rgba(193, 154, 99, 0.12);
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.policy-page {
+    background: var(--bg);
+}
+
+.policy-main {
+    width: min(100% - 48px, 760px);
+    margin: 0 auto;
+    padding: 96px 0;
+}
+
+.policy-back {
+    color: var(--gold);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.policy-main h1 {
+    margin-top: 28px;
+    font-family: var(--font-serif);
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1;
+}
+
+.policy-main h2 {
+    margin-top: 44px;
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+}
+
+.policy-main p {
+    margin-top: 18px;
+    color: var(--muted);
+}
+
+.policy-main a {
+    color: var(--gold);
 }
 
 @keyframes heroFade {
@@ -979,6 +1084,17 @@ a {
 
     .footer-legal {
         text-align: left;
+    }
+
+    .cookie-notice {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+        bottom: 12px;
+    }
+
+    .cookie-notice button {
+        width: 100%;
     }
 }
 
