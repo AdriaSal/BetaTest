@@ -41,6 +41,14 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    background: var(--bg);
+}
+
 img,
 video {
     display: block;
@@ -181,18 +189,28 @@ a {
 .hero {
     position: relative;
     min-height: 100vh;
+    min-height: 100svh;
     display: grid;
     align-items: end;
     padding: calc(var(--nav-h) + 70px) 0 82px;
     isolation: isolate;
+    overflow: clip;
+}
+
+@supports not (overflow: clip) {
+    .hero {
+        overflow: hidden;
+    }
 }
 
 .hero-media {
     position: absolute;
-    inset: 0;
+    inset: 0 -2px;
     z-index: -2;
     overflow: hidden;
     background: #090907;
+    backface-visibility: hidden;
+    transform: translateZ(0);
 }
 
 .hero-media::after {
@@ -207,9 +225,11 @@ a {
 
 .hero-slide {
     position: absolute;
-    inset: 0;
+    inset: 0 -2px;
     opacity: 0;
     animation: heroFade 18s ease-in-out infinite;
+    backface-visibility: hidden;
+    transform: translateZ(0);
 }
 
 .hero-slide:nth-child(2) {
@@ -221,12 +241,14 @@ a {
 }
 
 .hero-slide img {
-    width: 100%;
+    width: calc(100% + 4px);
     height: 100%;
     object-fit: cover;
     filter: brightness(0.72) contrast(1.05) saturate(0.86);
     transform: scale(1.04);
     animation: heroDrift 18s ease-in-out infinite;
+    backface-visibility: hidden;
+    will-change: opacity;
 }
 
 .hero-content {
@@ -1002,8 +1024,26 @@ a {
     }
 
     .hero {
-        min-height: 92vh;
+        min-height: 100vh;
+        min-height: 100svh;
         padding-bottom: 54px;
+    }
+
+    @supports (min-height: 100dvh) {
+        .hero {
+            min-height: 100dvh;
+        }
+    }
+
+    .hero-media,
+    .hero-slide {
+        inset-inline: -4px;
+    }
+
+    .hero-slide img {
+        width: calc(100% + 8px);
+        transform: scale(1.02);
+        animation: none;
     }
 
     .hero h1 {
