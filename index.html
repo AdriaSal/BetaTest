@@ -21,6 +21,9 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
+    <script>
+        document.documentElement.classList.add('fonts-loading');
+    </script>
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -46,7 +49,10 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="preload" as="image" href="img/view/preparazionerolle.png" fetchpriority="high">
+    <link rel="preload" as="image" href="img/view/tagliosalsiccia.png">
+    <link rel="preload" as="image" href="img/view/selezionequalita.png">
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 
 <body>
@@ -79,13 +85,13 @@
         <section class="hero" id="home">
             <div class="hero-media" aria-label="Preparazione artigianale Adriatica Salumi">
                 <figure class="hero-slide">
-                    <img src="img/view/preparazionerolle.png" alt="Mani esperte durante la preparazione del rolle">
+                    <img src="img/view/preparazionerolle.png" alt="Mani esperte durante la preparazione del rolle" fetchpriority="high" decoding="async">
                 </figure>
                 <figure class="hero-slide">
-                    <img src="img/view/tagliosalsiccia.png" alt="Taglio manuale durante la lavorazione delle salsicce">
+                    <img src="img/view/tagliosalsiccia.png" alt="Taglio manuale durante la lavorazione delle salsicce" decoding="async">
                 </figure>
                 <figure class="hero-slide">
-                    <img src="img/view/selezionequalita.png" alt="Controllo e selezione della materia prima">
+                    <img src="img/view/selezionequalita.png" alt="Controllo e selezione della materia prima" decoding="async">
                 </figure>
             </div>
             <div class="hero-content">
@@ -126,13 +132,14 @@
                         È qui che la materia prima prende forma e diventa un prodotto riconoscibile.
                     </p>
                 </div>
-                <div class="image-pair">
-                    <figure class="image-frame image-frame-large">
+                <div class="image-pair" tabindex="0" role="button" aria-expanded="false" aria-label="Mostra il dettaglio della lavorazione">
+                    <figure class="image-frame image-frame-large" data-caption="La preparazione del roll&egrave; di suino nasce da esperienza e cura dei dettagli: un piatto pronto per il forno, ricco e gustoso.">
                         <img src="img/view/preparazionerolle.png" alt="Preparazione manuale del rolle" loading="lazy">
                     </figure>
-                    <figure class="image-frame image-frame-small">
+                    <figure class="image-frame image-frame-small" data-caption="L'attenzione ai dettagli guida la preparazione di uno dei prodotti di punta: lo spiedone di carne, con tutti i suoi componenti tagliati a mano.">
                         <img src="img/view/tagliosalsiccia.png" alt="Taglio e lavorazione delle salsicce" loading="lazy">
                     </figure>
+                    <p class="gesture-caption" aria-live="polite"></p>
                 </div>
             </div>
         </section>
@@ -417,7 +424,7 @@
         <button type="button" id="cookie-accept">OK</button>
     </div>
 
-    <script src="app.js?v=3"></script>
+    <script src="app.js?v=9"></script>
 </body>
 
 </html>

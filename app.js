@@ -1,5 +1,193 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const revealFonts = () => {
+        document.documentElement.classList.remove('fonts-loading');
+        document.documentElement.classList.add('fonts-ready');
+    };
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.finally(revealFonts);
+        window.setTimeout(revealFonts, 1400);
+    } else {
+        revealFonts();
+    }
+
     const navbar = document.getElementById('navbar');
+    const hero = document.querySelector('.hero');
+    const heroSlides = hero ? Array.from(hero.querySelectorAll('.hero-slide')) : [];
+    const heroImages = heroSlides.map(slide => slide.querySelector('img')).filter(Boolean);
+    let heroRotationTimer;
+
+    const warmHeroImageCache = async imageUrls => {
+        if (!('caches' in window) || !window.isSecureContext) return;
+
+        try {
+            const cache = await caches.open('adriatica-hero-images-v1');
+            await Promise.all(imageUrls.map(async url => {
+                const request = new Request(url, { cache: 'reload' });
+                const cached = await cache.match(request);
+
+                if (!cached) {
+                    await cache.add(request);
+                }
+            }));
+        } catch (error) {
+            // Image preloading below is enough when persistent Cache API is unavailable.
+        }
+    };
+
+    const loadHeroImage = image => {
+        if (image.complete && image.naturalWidth > 0) {
+            return (image.decode ? image.decode().catch(() => undefined) : Promise.resolve()).then(() => image);
+        }
+
+        if (image.complete && image.naturalWidth === 0) {
+            return Promise.reject(new Error('Hero image unavailable'));
+        }
+
+        return new Promise((resolve, reject) => {
+            image.addEventListener('load', () => resolve(image), { once: true });
+            image.addEventListener('error', reject, { once: true });
+        }).then(loadedImage => (
+            loadedImage.decode
+                ? loadedImage.decode().catch(() => undefined).then(() => loadedImage)
+                : loadedImage
+        ));
+    };
+
+    const setActiveHeroSlide = slide => {
+        heroSlides.forEach(heroSlide => {
+            heroSlide.classList.toggle('is-active', heroSlide === slide);
+        });
+    };
+
+    if (hero && heroImages.length) {
+        const heroUrls = heroImages.map(image => image.currentSrc || image.src);
+        const loadedSlides = [];
+        let activeIndex = 0;
+
+        warmHeroImageCache(heroUrls);
+
+        heroImages.forEach(image => {
+            loadHeroImage(image).then(loadedImage => {
+                const slide = loadedImage.closest('.hero-slide');
+
+                if (!slide) return;
+
+                slide.classList.add('is-loaded');
+                loadedSlides.push(slide);
+
+                if (!hero.classList.contains('is-ready')) {
+                    hero.classList.add('is-ready');
+                    setActiveHeroSlide(slide);
+                }
+
+                if (loadedSlides.length > 1 && !heroRotationTimer) {
+                    heroRotationTimer = window.setInterval(() => {
+                        activeIndex = (activeIndex + 1) % loadedSlides.length;
+                        setActiveHeroSlide(loadedSlides[activeIndex]);
+                    }, 6000);
+                }
+            }).catch(() => {
+                const slide = image.closest('.hero-slide');
+
+                if (slide) {
+                    slide.classList.add('is-unavailable');
+                }
+            });
+        });
+    }
+
+    const gesture = document.querySelector('.section-gesture .image-pair');
+    const gestureFrames = gesture ? Array.from(gesture.querySelectorAll('.image-frame')) : [];
+    const gestureCaption = gesture ? gesture.querySelector('.gesture-caption') : null;
+
+    if (gesture && gestureFrames.length && gestureCaption) {
+        let gestureIndex = 0;
+        let captionLocked = false;
+        let pointerInside = false;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const shouldPauseGesture = () => captionLocked || pointerInside || gesture.classList.contains('caption-visible');
+
+        const setGestureCaption = frame => {
+            gestureCaption.textContent = frame.dataset.caption || '';
+        };
+
+        const setActiveGestureFrame = index => {
+            gestureIndex = index % gestureFrames.length;
+
+            gestureFrames.forEach((frame, frameIndex) => {
+                frame.classList.toggle('is-active', frameIndex === gestureIndex);
+            });
+
+            setGestureCaption(gestureFrames[gestureIndex]);
+        };
+
+        const openCaption = locked => {
+            captionLocked = locked || captionLocked;
+            gesture.classList.add('caption-visible');
+            gesture.setAttribute('aria-expanded', 'true');
+        };
+
+        const closeCaption = () => {
+            if (captionLocked || pointerInside) return;
+
+            gesture.classList.remove('caption-visible');
+            gesture.setAttribute('aria-expanded', 'false');
+        };
+
+        gesture.classList.add('gesture-ready');
+        setActiveGestureFrame(0);
+
+        if (!reduceMotion && gestureFrames.length > 1) {
+            window.setInterval(() => {
+                if (shouldPauseGesture()) return;
+
+                setActiveGestureFrame(gestureIndex + 1);
+            }, 6000);
+        }
+
+        gesture.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'touch') return;
+
+            pointerInside = true;
+            openCaption(false);
+        });
+
+        gesture.addEventListener('pointerleave', event => {
+            if (event.pointerType === 'touch') return;
+
+            pointerInside = false;
+            closeCaption();
+        });
+
+        gesture.addEventListener('focus', () => {
+            pointerInside = true;
+            openCaption(false);
+        });
+
+        gesture.addEventListener('blur', () => {
+            pointerInside = false;
+            closeCaption();
+        });
+
+        gesture.addEventListener('click', () => {
+            captionLocked = !captionLocked;
+
+            if (captionLocked) {
+                openCaption(true);
+            } else {
+                gesture.classList.remove('caption-visible');
+                gesture.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        gesture.addEventListener('keydown', event => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+
+            event.preventDefault();
+            gesture.click();
+        });
+    }
 
     if (navbar) {
         window.addEventListener('scroll', () => {
@@ -55,31 +243,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (window.innerWidth > 920) {
                 closeMenu();
             }
-        });
-    }
-
-    const animatedImages = document.querySelectorAll('.section-gesture .image-frame');
-
-    if (animatedImages.length) {
-        if (!('IntersectionObserver' in window)) {
-            animatedImages.forEach(image => image.classList.add('is-visible'));
-            return;
-        }
-
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-            });
-        }, {
-            threshold: 0.28,
-            rootMargin: '0px 0px -8% 0px'
-        });
-
-        animatedImages.forEach(image => {
-            observer.observe(image);
         });
     }
 
