@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adriatica Salumi — Mani abruzzesi dal 1989</title>
+<meta name="description" content="Carni suine fresche 100% italiane, lavorate in Val Vibrata. Scopri i sei freschi di Adriatica Salumi per la GDO e i professionisti.">
+<meta name="theme-color" content="#fff4dd">
+
+<link rel="preload" href="assets/volo-rolle.webp" as="image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 32 32"><path d="M2 16H29M17 4l12 12-12 12" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path d="M16 0q1 15 16 16-15 1-16 16Q15 17 0 16 15 15 16 0" fill="currentColor"/></symbol>
+</defs></svg>
+<main>
+<section id="home" aria-label="In vetrina">
+<header>
+<a class="brand" href="#home" aria-label="Adriatica Salumi"><img src="assets/favicon.png" alt=""><span>Adriatica<br>Salumi</span></a>
+<nav id="links"><a href="#prodotti">I prodotti</a><svg><use href="#star"/></svg><a href="#azienda">L’azienda</a><svg><use href="#star"/></svg><a href="#lavorazione">Lavorazione</a></nav>
+<a class="pill top" href="#contatti">Contatti <svg><use href="#arrow"/></svg></a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
+</header>
+<h1 aria-label="Adriatica Salumi"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="95">ADRIATICA SALUMI</text></svg><svg viewBox="0 8 420 88" aria-hidden="true" preserveAspectRatio="none"><text y="95">ADRIATICA</text></svg><svg viewBox="0 8 290 88" aria-hidden="true" preserveAspectRatio="none"><text y="95">SALUMI</text></svg></h1>
+<div class="pool"></div>
+<div class="stage">
+ <div class="food">
+ <button class="piece showing" aria-label="Scopri il rollè"><img draggable="false" src="assets/volo-rolle.webp" fetchpriority="high" alt=""></button>
+ <button class="piece" aria-label="Scopri la salsiccia" inert><img draggable="false" src="assets/volo-salsiccia.webp" alt=""></button>
+ <button class="piece" aria-label="Scopri gli spiedoni" inert><img draggable="false" src="assets/volo-spiedoni.webp" alt=""></button>
+ </div>
+ <div class="seasoning" aria-hidden="true"></div>
+ <svg class="seal" viewBox="0 0 160 160" aria-label="Carne 100% italiana">
+ <path class="scallop" fill="#ffda50"/>
+ <circle cx="80" cy="80" r="67" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path fill="none" id="arc1" d="M29 81a51 51 0 0 1 102 0"/>
+ <path fill="none" id="arc2" d="M20 78a60 60 0 0 0 120 0"/>
+ <text><textPath href="#arc1" startOffset="50%">CARNE SUINA</textPath></text>
+ <text><textPath href="#arc2" startOffset="50%">ITALIANA</textPath></text>
+ <text class="hundred" x="80" y="100">100%</text>
+ <use href="#star" x="17" y="74" width="13" height="13"/><use href="#star" x="130" y="74" width="13" height="13"/>
+ </svg>
+</div>
+<button class="note" aria-label="Apri scheda prodotto">
+<svg viewBox="0 0 140 74" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M137 64C87 74 64 44 82 32S106 72 56 50Q27 38 7 9M6 32L5 6l27 5"/></svg>
+<span aria-live="polite">Il Rollè</span>
+</button>
+<div class="copy">
+<p>Carni suine italiane.<br>Mani abruzzesi dal 1989.</p>
+<a class="pill" href="#prodotti">Esplora i prodotti <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="controls">
+<div class="counter"><b>01</b><span></span>03</div>
+<button aria-label="Precedente"><svg><use href="#arrow"/></svg></button>
+<button aria-label="Successivo"><svg><use href="#arrow"/></svg></button>
+</div>
+<a class="scroll" href="#prodotti"><svg><use href="#arrow"/></svg>Scorri</a>
+</section>
+<section id="prodotti">
+<div class="kicker"><svg><use href="#star"/></svg>Sei preparazioni fresche</div>
+<h2>Il banco</h2>
+<div class="catalog">
+<div class="stack"><div class="print"><img id="preview" src="assets/salsicce.webp" loading="lazy" alt=""><div><span>La classica</span><small>N° 01</small></div></div></div>
+<div class="choices"></div>
+</div>
+</section>
+<section id="azienda">
+<div class="kicker"><svg><use href="#star"/></svg>Sant’Egidio alla Vibrata · Teramo</div>
+<h2>Tre generazioni.<br>Una <em>vallata.</em></h2>
+
+<p>Tra il Gran Sasso e l’Adriatico c’è un piccolo paese della Val Vibrata. Qui, nel 1989, è nata Adriatica Salumi.</p>
+<p>Ci tramandiamo gesti semplici, come stringere lo spago intorno a un rollè. Li ripetiamo ogni giorno per rifornire i banchi della grande distribuzione e i professionisti della carne.</p>
+<div class="land"><img class="panorama" src="assets/vallata.webp" loading="lazy" alt="Illustrazione della campagna abruzzese"></div>
+</section>
+<section id="lavorazione">
+<div class="photo">
+<img src="assets/selezionequalita.webp" alt="Selezione dei tagli di suino" loading="lazy">
+<img src="assets/tagliosalsiccia.webp" alt="Taglio delle salsicce" loading="lazy" hidden>
+<img src="assets/preparazionerolle.webp" alt="Preparazione del rollè" loading="lazy" hidden>
+</div>
+<div class="work"><div class="kicker"><svg><use href="#star"/></svg>La lavorazione</div>
+<h2>Di mano<br>in mano</h2>
+<details name="process" open><summary>Selezionare</summary><p>Lavoriamo soltanto carni suine fresche italiane. Verifichiamo la consistenza dei tagli e ne seguiamo il percorso fino alla consegna.</p></details>
+<details name="process"><summary>Tagliare</summary><p>Un taglio per separare le salsicce. Decine per preparare gli spiedoni. Tagliamo ogni pezzo a mano, cercando lo stesso spessore per una cottura uniforme.</p></details>
+<details name="process"><summary>Legare</summary><p>Avvolgiamo il rollè e passiamo lo spago sotto la carne. Ogni giro tiene insieme l’arrosto perché rimanga compatto in forno e al taglio.</p></details>
+</div>
+</section>
+</main>
+<footer id="contatti">
+<div class="kicker"><svg><use href="#star"/></svg>Forniture per GDO e professionisti</div>
+<h2>Parliamone<a href="mailto:info@adriasal.it" aria-label="Scrivici"><svg><use href="#arrow"/></svg></a></h2>
+<div class="addresses">
+<div><small>Scrivi</small><a href="mailto:info@adriasal.it">info@adriasal.it</a></div>
+<div><small>Chiama</small><a href="tel:+390861842494">0861 842494</a></div>
+<div><small>Vieni a trovarci</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Adriatica+Salumi+Srl+Sant%27Egidio+alla+Vibrata">Adriatica Salumi · Sant’Egidio alla Vibrata (TE) ↗</a></div>
+</div>
+<div class="legal">© Adriatica Salumi S.r.l. · P. IVA 00723510673 <a href="assets/privacy.html">Privacy e cookie</a><a href="#home">Torna su ↑</a></div>
+</footer>
+<dialog aria-labelledby="product-name">
+<button class="close" aria-label="Chiudi">×</button>
+<img alt=""><article>
+<div class="kicker"><span></span> · Suino italiano</div>
+<h2 id="product-name"></h2><p></p>
+<a class="pill">Richiedi informazioni <svg><use href="#arrow"/></svg></a>
+</article></dialog>
+</body></html>
+
+
+
+
