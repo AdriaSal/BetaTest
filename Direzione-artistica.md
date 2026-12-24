@@ -1,8 +1,30 @@
-# Il manifesto di Adriatica Salumi
+# Il banco di Adriatica Salumi
 
-Ho usato ImageGen integrato per creare tre nature morte di copertina e il paesaggio. I file WebP derivano dai PNG originali con trasparenza dove prevista. Le tre composizioni sono interpretazioni pubblicitarie da validare con l’azienda. Il paesaggio è un’illustrazione ispirata all’Abruzzo. Il catalogo e la lavorazione usano le foto di adriasal.it.
+La vetrina usa Abhaya Libre per il nome, i titoli e i testi editoriali, con DM Sans per i comandi e Kalam per le annotazioni. I font sono distribuiti in locale con le rispettive licenze.
 
-## Prompt definitivi
+## Fotografie
+
+Le undici immagini fornite per questa versione sono in formato WebP. A ciascuno dei cinque preparati corrispondono uno scontorno in `assets/volo-*.webp` e una foto su ardesia in `assets/scheda-*.webp`. La spirale è la luganega e l’arrosto è il rollè.
+
+Nel carosello, `--product-size` fissa la larghezza della foto al 65% dello spazio centrale. Le correzioni `--trim` compensano il margine trasparente dei singoli file.
+
+## Tagliere
+
+Le sette sagome seguono la foto `assets/tagliere.webp` nelle sue coordinate originali di 1448 × 1086 pixel. I tracciati `cut-*` in `index.html` delimitano le aree interattive e le copie della foto che si ingrandiscono. I punti in `cuts` in `app.js` posizionano i pulsanti e definiscono il centro dello zoom.
+
+La salsiccia piccante rimanda alla scheda delle salsicce. Per i fegatini, presenti sul tagliere, si può chiedere la disponibilità via email. L’elenco mostra soltanto i cinque preparati di punta.
+
+## Illustrazione della Val Vibrata
+
+Il panorama è un’illustrazione ispirata all’Abruzzo, creata con ImageGen per la prima versione del manifesto.
+
+### assets/vallata.webp
+
+Original single ink woodcut illustration for an artisan Italian deli's wrapping paper. Extremely wide panoramic 3:1 aspect ratio. A continuous flowing finely engraved detailed pastoral panorama of the Abruzzo countryside in Val Vibrata, with a poetic high distant craggy Gran Sasso mountain skyline and rolling hills of orchards and agricultural fields, thin winding white roads, charming tiny Italian stone hill town with campanile and cypress trees on the left side, an old farmhouse on right, sweeping open valley in the center. Blank white sky without any marks. Ground line across bottom with fine hatching. Old Italian engraving, 19th-century etching combined with midcentury Italian travel poster, elegant and hand-drawn, intricate, lots of light, ALL marks in ONLY one flat color of bright vermilion red ink printed on pure white background. Use fine sparse pen lines and short hatch marks. Airy spacious. Scene runs off left and right edges of canvas horizontally. NO text, NO letters, NO border, NO animals, NO people, NO sky marks, NO black, no color besides red on white paper.
+
+## Archivio della prima vetrina
+
+I tre prompt seguenti, usati con ImageGen, si riferiscono agli scontorni della versione precedente.
 
 ### assets/volo-rolle.webp
 
@@ -15,7 +37,3 @@ Italian gourmet butcher poster, hero cutout. High speed food studio photograph o
 ### assets/volo-spiedoni.webp
 
 Italian gourmet butcher poster, hero cutout. High speed food studio photograph of TWO gorgeous parallel crossed skewers of Italian spiedoni: thick irregular cubes of raw fresh deep pink pork tenderloin and marbled pancetta and coarse red sausage chunks separated by thin pieces of glossy yellow and red bell pepper on two parallel wood skewers, slightly overlapping each other. In a compact sculptural arrangement of two skewers floating at slightly different angles, flying in mid-air at a dynamic diagonal angle (tilted up from lower left to upper right by 28 degrees). Wood skewer tips visible, short. Iconic powerful silhouette, very appetizing, tactile and sculptural. Absolutely photoreal moist gleaming surface, incredibly detailed marbling, variation in meat, subtle fat. Punchy hard light from upper left, rich reds, specular highlights, deep contrast on bottom right. Editorial maximalist high-end food photography, 85mm, sharp throughout. NO other items, no ground shadow, no plate, no surfaces, no backdrop, no hands, no text, no graphics. Transparent background isolated cutout, landscape canvas, fill the frame with small safety margin, entire skewers visible.
-
-### assets/vallata.webp
-
-Original single ink woodcut illustration for an artisan Italian deli's wrapping paper. Extremely wide panoramic 3:1 aspect ratio. A continuous flowing finely engraved detailed pastoral panorama of the Abruzzo countryside in Val Vibrata, with a poetic high distant craggy Gran Sasso mountain skyline and rolling hills of orchards and agricultural fields, thin winding white roads, charming tiny Italian stone hill town with campanile and cypress trees on the left side, an old farmhouse on right, sweeping open valley in the center. Blank white sky without any marks. Ground line across bottom with fine hatching. Old Italian engraving, 19th-century etching combined with midcentury Italian travel poster, elegant and hand-drawn, intricate, lots of light, ALL marks in ONLY one flat color of bright vermilion red ink printed on pure white background. Use fine sparse pen lines and short hatch marks. Airy spacious. Scene runs off left and right edges of canvas horizontally. NO text, NO letters, NO border, NO animals, NO people, NO sky marks, NO black, no color besides red on white paper.

@@ -1,114 +1,188 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adriatica Salumi — Mani abruzzesi dal 1989</title>
-<meta name="description" content="Carni suine fresche 100% italiane, lavorate in Val Vibrata. Scopri i sei freschi di Adriatica Salumi per la GDO e i professionisti.">
-<meta name="theme-color" content="#fff4dd">
-
-<link rel="preload" href="assets/volo-rolle.webp" as="image">
-<link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="app.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adriatica Salumi — Mani abruzzesi dal 1989</title>
+  <meta name="description" content="Tagli freschi e preparati di suino 100% italiano per la GDO e i professionisti. Scopri il banco di Adriatica Salumi, in Val Vibrata dal 1989.">
+  <meta name="theme-color" content="#fff4dd">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/volo-salsiccia.webp" as="image">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
-<svg class="defs" aria-hidden="true"><defs>
-<symbol id="arrow" viewBox="0 0 32 32"><path d="M2 16H29M17 4l12 12-12 12" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
-<symbol id="star" viewBox="0 0 32 32"><path d="M16 0q1 15 16 16-15 1-16 16Q15 17 0 16 15 15 16 0" fill="currentColor"/></symbol>
-</defs></svg>
-<main>
-<section id="home" aria-label="In vetrina">
-<header>
-<a class="brand" href="#home" aria-label="Adriatica Salumi"><img src="assets/favicon.png" alt=""><span>Adriatica<br>Salumi</span></a>
-<nav id="links"><a href="#prodotti">I prodotti</a><svg><use href="#star"/></svg><a href="#azienda">L’azienda</a><svg><use href="#star"/></svg><a href="#lavorazione">Lavorazione</a></nav>
-<a class="pill top" href="#contatti">Contatti <svg><use href="#arrow"/></svg></a>
-<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
-</header>
-<h1 aria-label="Adriatica Salumi"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="95">ADRIATICA SALUMI</text></svg><svg viewBox="0 8 420 88" aria-hidden="true" preserveAspectRatio="none"><text y="95">ADRIATICA</text></svg><svg viewBox="0 8 290 88" aria-hidden="true" preserveAspectRatio="none"><text y="95">SALUMI</text></svg></h1>
-<div class="pool"></div>
-<div class="stage">
- <div class="food">
- <button class="piece showing" aria-label="Scopri il rollè"><img draggable="false" src="assets/volo-rolle.webp" fetchpriority="high" alt=""></button>
- <button class="piece" aria-label="Scopri la salsiccia" inert><img draggable="false" src="assets/volo-salsiccia.webp" alt=""></button>
- <button class="piece" aria-label="Scopri gli spiedoni" inert><img draggable="false" src="assets/volo-spiedoni.webp" alt=""></button>
- </div>
- <div class="seasoning" aria-hidden="true"></div>
- <svg class="seal" viewBox="0 0 160 160" aria-label="Carne 100% italiana">
- <path class="scallop" fill="#ffda50"/>
- <circle cx="80" cy="80" r="67" fill="none" stroke="currentColor" stroke-width="1.5"/>
- <path fill="none" id="arc1" d="M29 81a51 51 0 0 1 102 0"/>
- <path fill="none" id="arc2" d="M20 78a60 60 0 0 0 120 0"/>
- <text><textPath href="#arc1" startOffset="50%">CARNE SUINA</textPath></text>
- <text><textPath href="#arc2" startOffset="50%">ITALIANA</textPath></text>
- <text class="hundred" x="80" y="100">100%</text>
- <use href="#star" x="17" y="74" width="13" height="13"/><use href="#star" x="130" y="74" width="13" height="13"/>
- </svg>
-</div>
-<button class="note" aria-label="Apri scheda prodotto">
-<svg viewBox="0 0 140 74" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M137 64C87 74 64 44 82 32S106 72 56 50Q27 38 7 9M6 32L5 6l27 5"/></svg>
-<span aria-live="polite">Il Rollè</span>
-</button>
-<div class="copy">
-<p>Carni suine italiane.<br>Mani abruzzesi dal 1989.</p>
-<a class="pill" href="#prodotti">Esplora i prodotti <svg><use href="#arrow"/></svg></a>
-</div>
-<div class="controls">
-<div class="counter"><b>01</b><span></span>03</div>
-<button aria-label="Precedente"><svg><use href="#arrow"/></svg></button>
-<button aria-label="Successivo"><svg><use href="#arrow"/></svg></button>
-</div>
-<a class="scroll" href="#prodotti"><svg><use href="#arrow"/></svg>Scorri</a>
-</section>
-<section id="prodotti">
-<div class="kicker"><svg><use href="#star"/></svg>Sei preparazioni fresche</div>
-<h2>Il banco</h2>
-<div class="catalog">
-<div class="stack"><div class="print"><img id="preview" src="assets/salsicce.webp" loading="lazy" alt=""><div><span>La classica</span><small>N° 01</small></div></div></div>
-<div class="choices"></div>
-</div>
-</section>
-<section id="azienda">
-<div class="kicker"><svg><use href="#star"/></svg>Sant’Egidio alla Vibrata · Teramo</div>
-<h2>Tre generazioni.<br>Una <em>vallata.</em></h2>
+  <svg class="defs" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 32 32">
+        <path d="M2 16H29M17 4l12 12-12 12" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 32 32">
+        <path d="M16 0q1 15 16 16-15 1-16 16Q15 17 0 16 15 15 16 0" fill="currentColor"/>
+      </symbol>
+      <symbol id="cross" viewBox="0 0 32 32">
+        <path d="M6 6 26 26M6 26 26 6" stroke="currentColor" stroke-width="2.2"/>
+      </symbol>
+      <symbol id="underline" viewBox="0 0 200 18" preserveAspectRatio="none">
+        <path fill="currentColor" d="M1 14Q67 -1 144 3Q173 4 198 10L192 11Q114 1 11 17Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main>
+    <section id="home" aria-label="In vetrina" aria-roledescription="carosello">
+      <header>
+        <a class="brand" href="#home" aria-label="Adriatica Salumi">
+          <img src="assets/favicon.png" width="48" height="48" alt="">
+          <span>Adriatica<br>Salumi</span>
+        </a>
+        <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
+        <nav id="links" aria-label="Principale">
+          <a href="#prodotti">Il banco</a>
+          <svg aria-hidden="true"><use href="#star"/></svg>
+          <a href="#azienda">L’azienda</a>
+        </nav>
+        <a class="pill top" href="#contatti">Contatti <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </header>
 
-<p>Tra il Gran Sasso e l’Adriatico c’è un piccolo paese della Val Vibrata. Qui, nel 1989, è nata Adriatica Salumi.</p>
-<p>Ci tramandiamo gesti semplici, come stringere lo spago intorno a un rollè. Li ripetiamo ogni giorno per rifornire i banchi della grande distribuzione e i professionisti della carne.</p>
-<div class="land"><img class="panorama" src="assets/vallata.webp" loading="lazy" alt="Illustrazione della campagna abruzzese"></div>
-</section>
-<section id="lavorazione">
-<div class="photo">
-<img src="assets/selezionequalita.webp" alt="Selezione dei tagli di suino" loading="lazy">
-<img src="assets/tagliosalsiccia.webp" alt="Taglio delle salsicce" loading="lazy" hidden>
-<img src="assets/preparazionerolle.webp" alt="Preparazione del rollè" loading="lazy" hidden>
-</div>
-<div class="work"><div class="kicker"><svg><use href="#star"/></svg>La lavorazione</div>
-<h2>Di mano<br>in mano</h2>
-<details name="process" open><summary>Selezionare</summary><p>Lavoriamo soltanto carni suine fresche italiane. Verifichiamo la consistenza dei tagli e ne seguiamo il percorso fino alla consegna.</p></details>
-<details name="process"><summary>Tagliare</summary><p>Un taglio per separare le salsicce. Decine per preparare gli spiedoni. Tagliamo ogni pezzo a mano, cercando lo stesso spessore per una cottura uniforme.</p></details>
-<details name="process"><summary>Legare</summary><p>Avvolgiamo il rollè e passiamo lo spago sotto la carne. Ogni giro tiene insieme l’arrosto perché rimanga compatto in forno e al taglio.</p></details>
-</div>
-</section>
-</main>
-<footer id="contatti">
-<div class="kicker"><svg><use href="#star"/></svg>Forniture per GDO e professionisti</div>
-<h2>Parliamone<a href="mailto:info@adriasal.it" aria-label="Scrivici"><svg><use href="#arrow"/></svg></a></h2>
-<div class="addresses">
-<div><small>Scrivi</small><a href="mailto:info@adriasal.it">info@adriasal.it</a></div>
-<div><small>Chiama</small><a href="tel:+390861842494">0861 842494</a></div>
-<div><small>Vieni a trovarci</small><a href="https://www.google.com/maps/place/Adriatica+Salumi+S.r.l./@42.8138167,13.7393937,19z/data=!4m15!1m8!3m7!1s0x1331f004c28ff73f:0x45c6bcc4c780bd72!2sVia+Blaise+Pascal,+16,+64016+Trenta+Vi'+TE!3b1!8m2!3d42.813982!4d13.7391!16s%2Fg%2F11c5p1xkyd!3m5!1s0x1331f01cb293e0e3:0x614e7b3deb1c693f!8m2!3d42.8139722!4d13.7396522!16s%2Fg%2F12hl550mq?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">Adriatica Salumi · Sant’Egidio alla Vibrata (TE) ↗</a></div>
-</div>
-<div class="legal">© Adriatica Salumi S.r.l. · P. IVA 00723510673 <a href="assets/privacy.html">Privacy e cookie</a><a href="#home">Torna su ↑</a></div>
-</footer>
-<dialog aria-labelledby="product-name">
-<button class="close" aria-label="Chiudi">×</button>
-<img alt=""><article>
-<div class="kicker"><span></span> · Suino italiano</div>
-<h2 id="product-name"></h2><p></p>
-<a class="pill">Richiedi informazioni <svg><use href="#arrow"/></svg></a>
-</article></dialog>
-</body></html>
+      <h1>Adriatica <span>Salumi</span></h1>
+      <div class="stage">
+        <div class="food">
+          <button class="piece showing" data-id="salsiccia" aria-label="Scopri le salsicce">
+            <img src="assets/volo-salsiccia.webp" draggable="false" alt="" fetchpriority="high">
+          </button>
+          <button class="piece" data-id="luganega" aria-label="Scopri la luganega" inert>
+            <img src="assets/volo-luganega.webp" draggable="false" alt="">
+          </button>
+          <button class="piece" data-id="hamburger" aria-label="Scopri gli hamburger" inert>
+            <img src="assets/volo-hamburger.webp" draggable="false" alt="">
+          </button>
+          <button class="piece" data-id="spiedini" aria-label="Scopri gli spiedini" inert>
+            <img src="assets/volo-spiedini.webp" draggable="false" alt="">
+          </button>
+          <button class="piece" data-id="rolle" aria-label="Scopri il rollè" inert>
+            <img src="assets/volo-rolle.webp" draggable="false" alt="">
+          </button>
+        </div>
+        <div class="seasoning" aria-hidden="true"></div>
+        <svg class="seal" viewBox="0 0 160 160" aria-label="Carne suina 100% italiana" role="img">
+          <path class="scallop" fill="var(--gold)"/>
+          <circle cx="80" cy="80" r="68" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path fill="none" id="arc1" d="M29 81a51 51 0 0 1 102 0"/>
+          <path fill="none" id="arc2" d="M18 78a62 62 0 0 0 124 0"/>
+          <text><textPath href="#arc1" startOffset="50%">CARNE SUINA</textPath></text>
+          <text><textPath href="#arc2" startOffset="50%">ITALIANA</textPath></text>
+          <text class="hundred" x="79" y="98">100%</text>
+          <use href="#star" x="17" y="74" width="13" height="13"/>
+          <use href="#star" x="130" y="74" width="13" height="13"/>
+        </svg>
+      </div>
+      <button class="note" aria-haspopup="dialog">
+        <svg viewBox="0 0 140 74" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" aria-hidden="true">
+          <path pathLength="1" stroke-dasharray="1" d="M137 64C87 74 64 44 82 32S106 72 56 50Q27 38 7 9M6 32L5 6l27 5"/>
+        </svg>
+        <span>Le salsicce</span>
+      </button>
+      <div class="copy">
+        <p>Carni suine italiane.<br>Mani abruzzesi<br>dal <span class="under">1989<svg aria-hidden="true"><use href="#underline"/></svg></span>.</p>
+        <a class="pill" href="#prodotti">Esplora il banco <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="controls">
+        <button class="autoplay" aria-label="Pausa carosello">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="timer" cx="20" cy="20" r="18" pathLength="1"/>
+            <path class="pause-icon" d="M16 13v14m8-14v14" stroke="currentColor" stroke-width="3"/>
+            <path class="play-icon" d="M15 12 28 20 15 28Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="counter"><b>01</b><span></span>05</div>
+        <button class="round prev" aria-label="Prodotto precedente"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="round next" aria-label="Prodotto successivo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <a class="scroll" href="#prodotti"><svg aria-hidden="true"><use href="#arrow"/></svg>Scorri</a>
+    </section>
 
+    <section id="prodotti" aria-labelledby="banco-title">
+      <div class="kicker"><svg aria-hidden="true"><use href="#star"/></svg>Il banco</div>
+      <div class="intro">
+        <h2 id="banco-title">Pochi, ma <span class="under">buoni<svg aria-hidden="true"><use href="#underline"/></svg></span>.</h2>
+        <p>Questi sono i nostri cinque preparati di punta. Al banco trovi anche i fegatini e una selezione di tagli freschi di suino.</p>
+      </div>
+      <div class="catalog">
+        <figure>
+          <svg class="board" viewBox="0 0 1448 1086" role="group" aria-label="Esplora i prodotti sul tagliere" aria-describedby="hint">
+            <defs id="cuts">
+              <g id="mark">
+                <circle r="39" fill="#2608004d" stroke="white" stroke-width="2"/>
+                <circle r="29" fill="var(--cream)"/>
+                <path d="M-14 0H14 M0 -14V14" stroke="var(--ink)" stroke-width="4"/>
+              </g>
+              <path id="cut-rolle" d="M445 487 Q454 466 463 464 Q469 450 481 446 Q484 438 509 422 Q522 413 534 419 L535 414 L552 403 Q574 377 597 384 Q614 354 647 364 Q665 327 708 336 Q715 325 726 317 Q761 292 788 306 Q796 296 818 300 Q822 295 839 295 Q853 290 863 295 Q884 274 911 270 Q920 269 948 280 Q968 285 975 301 L977 309 L975 317 Q1005 341 1008 364 L1019 399 Q1037 430 1044 473 L1050 503 L1054 548 Q1070 591 1043 590 Q995 590 976 581 Q957 597 936 602 Q911 637 870 636 Q844 660 811 658 Q793 684 748 683 Q715 704 677 701 Q647 734 588 736 Q579 744 570 733 Q557 738 558 719 L555 709 Q538 698 533 674 L523 654 L509 636 L489 612 Q463 598 462 573 Q441 548 446 532 L453 513 Q445 508 445 487 Z"/>
+              <path id="cut-salsiccia" d="M466 925 Q419 904 439 862 Q463 810 539 771 C584 749 668 722 696 738 Q725 747 726 786 Q725 803 716 816 Q738 822 754 832 Q721 799 730 770 C739 739 773 719 801 733 C848 753 879 807 899 880 C924 973 899 1017 861 1024 Q817 1032 801 970 C790 1019 695 1036 590 1037 Q497 1036 466 992 Q442 957 466 925 Z M530 921 Q582 917 670 922 Q705 921 760 907 Q787 902 797 930 L786 893 Q772 914 734 913 Q615 906 530 921 Z"/>
+              <path id="cut-piccante" d="M69 720 L73 704 Q74 672 114 650 C166 623 225 607 303 599 Q391 593 398 640 Q403 669 374 694 L376 708 C392 637 456 648 466 703 C480 775 399 867 324 914 Q280 937 253 899 Q229 865 282 818 C161 870 88 865 78 805 Q75 784 93 763 Q66 757 69 720 Z M125 749 Q152 752 216 725 L258 712 Q213 718 125 749 Z"/>
+              <path id="cut-hamburger" d="M83 491 Q85 440 115 400 L134 378 Q161 347 193 340 L198 325 L219 304 L229 293 Q260 262 296 262 L319 236 Q326 226 342 220 L353 213 L380 213 L396 206 L405 206 L412 210 Q442 210 452 218 L466 222 L485 237 L504 253 L516 274 L526 307 L529 333 L523 362 L529 361 L516 371 Q505 417 432 439 Q403 502 341 511 Q332 539 298 565 Q267 590 222 593 L195 591 Q139 582 110 552 Q85 525 83 491 Z"/>
+              <path id="cut-luganega" d="M493 174 C493 98 579 31 687 26 Q729 24 767 34 L765 31 L772 35 Q789 38 808 51 C890 99 884 185 817 232 Q850 221 877 193 Q903 165 907 212 C903 260 808 295 765 299 Q753 300 738 307 Q715 314 691 314 C587 321 490 264 493 174 Z"/>
+              <path id="cut-spiedini" d="M1168 546 L1200 496 Q1205 492 1210 500 L1179 551 Q1194 559 1192 585 L1208 553 L1219 548 L1256 563 L1279 522 Q1286 520 1289 527 L1268 566 Q1289 570 1295 586 Q1326 567 1343 582 L1359 598 L1379 558 Q1387 554 1391 562 L1370 605 L1389 614 Q1400 622 1394 640 L1390 660 L1393 675 Q1386 689 1369 694 L1370 727 L1365 743 L1338 758 Q1346 774 1331 817 L1297 825 Q1297 849 1285 871 L1270 910 Q1264 927 1242 931 L1231 979 Q1227 1010 1174 1005 L1158 1029 L1155 1028 L1163 997 Q1130 981 1137 909 Q1101 991 1061 980 L1042 999 L1040 998 L1049 975 L1033 965 Q1018 935 1024 900 Q987 935 966 932 L944 956 L942 955 L954 925 Q932 911 922 859 Q919 847 936 840 L945 784 Q946 770 978 758 Q970 745 988 723 L1010 697 Q1006 664 1030 652 L1056 640 Q1067 597 1092 573 L1112 544 L1126 538 Z M1152 614 Q1149 672 1112 671 L1104 667 Q1123 675 1114 696 L1103 729 L1122 722 Q1121 703 1153 663 L1178 610 Q1166 619 1152 614 Z M1266 639 Q1257 695 1233 714 Q1247 709 1259 709 Q1257 685 1273 665 Q1267 654 1266 639 Z M1045 794 L1044 809 Q1059 816 1043 863 L1061 854 Q1059 837 1081 790 L1076 775 Q1064 787 1045 794 Z M1159 824 L1158 852 L1177 830 L1191 831 Q1188 813 1196 796 Q1181 815 1159 824 Z"/>
+              <path id="cut-fegatini" d="M1082 321 Q1059 302 1069 267 Q1054 269 1063 247 L1075 238 L1091 233 Q1112 215 1164 233 L1196 253 L1228 267 L1271 295 L1309 312 L1333 333 L1359 360 L1367 379 L1365 394 Q1366 432 1359 449 Q1343 469 1320 458 L1316 455 Q1317 498 1263 490 L1241 482 L1220 472 L1195 475 L1167 466 Q1141 460 1129 442 L1105 438 L1073 423 L1047 410 L1041 396 L1032 382 L1036 363 L1050 342 L1068 328 Z"/>
+            </defs>
+            <g class="base"><image id="tagliere" href="assets/tagliere.webp" width="1448" height="1086"/></g>
+            <g class="lifts" aria-hidden="true"></g>
+            <g class="zones"></g>
+          </svg>
+          <figcaption>
+            <span id="hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="9.5" cy="9.5" r="7"/><path d="M15 15 22 22M6 9.5h7M9.5 6v7"/>
+              </svg>
+              <span class="mouse-hint">Passa sui prodotti per ingrandirli</span>
+              <span class="touch-hint">Tocca un prodotto per ingrandirlo</span>
+            </span>
+            <div class="selection" hidden>
+              <span aria-live="polite"></span>
+              <div class="action-hint"></div>
+              <button class="details">Apri scheda <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <a class="ask" href="mailto:info@adriasal.it?subject=Disponibilit%C3%A0%20fegatini">Chiedi disponibilità <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <button class="reset" aria-label="Torna al tagliere"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="choices" role="group" aria-label="I cinque preparati di punta"></div>
+      </div>
+    </section>
+    <section id="azienda" aria-labelledby="azienda-title">
+      <div class="kicker"><svg aria-hidden="true"><use href="#star"/></svg> Sant’Egidio alla Vibrata · Teramo <svg aria-hidden="true"><use href="#star"/></svg></div>
+      <h2 id="azienda-title">Tre generazioni.<br>Una vallata.</h2>
+      <p>Tra il Gran Sasso e l’Adriatico, nel 1989, la nostra famiglia ha fondato Adriatica Salumi. Da allora, qui in Val Vibrata, ci dedichiamo alle carni fresche di suino italiano per la grande distribuzione e i professionisti della carne.</p>
+      <div class="land"><img class="panorama" src="assets/vallata.webp" width="2172" height="724" loading="lazy" alt="Illustrazione della campagna abruzzese"></div>
+    </section>
+  </main>
 
+  <footer id="contatti">
+    <div class="kicker"><svg aria-hidden="true"><use href="#star"/></svg>Forniture per GDO e professionisti</div>
+    <h2>Parliamone<a href="mailto:info@adriasal.it" aria-label="Scrivici"><svg aria-hidden="true"><use href="#arrow"/></svg></a></h2>
+    <div class="addresses">
+      <div><small>Scrivi</small><a href="mailto:info@adriasal.it">info@adriasal.it</a></div>
+      <div><small>Chiama</small><a href="tel:+390861842494">0861 842494</a></div>
+      <div><small>Vieni a trovarci</small><a href="https://www.google.com/maps/place/Adriatica+Salumi+S.r.l./@42.8138167,13.7393937,19z/data=!4m15!1m8!3m7!1s0x1331f004c28ff73f:0x45c6bcc4c780bd72!2sVia+Blaise+Pascal,+16,+64016+Trenta+Vi'+TE!3b1!8m2!3d42.813982!4d13.7391!16s%2Fg%2F11c5p1xkyd!3m5!1s0x1331f01cb293e0e3:0x614e7b3deb1c693f!8m2!3d42.8139722!4d13.7396522!16s%2Fg%2F12hl550mq?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">Adriatica Salumi · Sant’Egidio alla Vibrata (TE) ↗</a></div>
+    </div>
+    <div class="legal">© Adriatica Salumi S.r.l. · P. IVA 00723510673 <a href="assets/privacy.html">Privacy e cookie</a><a href="#home">Torna su ↑</a></div>
+  </footer>
 
-
+  <dialog aria-labelledby="product-name">
+    <button class="round close" aria-label="Chiudi"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <div class="portrait"><img alt=""></div>
+    <article>
+      <div class="kicker"><svg aria-hidden="true"><use href="#star"/></svg> Suino italiano</div>
+      <div class="description" aria-live="polite">
+        <h2 id="product-name"></h2>
+        <p></p>
+      </div>
+      <a class="pill">Richiedi informazioni <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="browse">
+        <span></span>
+        <button class="round prev" aria-label="Scheda precedente"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="round next" aria-label="Scheda successiva"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </article>
+  </dialog>
+</body>
+</html>
