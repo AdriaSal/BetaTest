@@ -1,3 +1,4 @@
+@font-face{font-family:Anton;src:url(assets/anton.ttf);font-display:swap}
 @font-face{font-family:"Abhaya Libre";src:url(assets/abhaya-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Abhaya Libre";src:url(assets/abhaya-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Abhaya Libre";src:url(assets/abhaya-500.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -7,11 +8,11 @@
 @font-face{font-family:Hand;src:url(assets/hand.ttf);font-display:swap}
 
 :root {
-  --ink:#c62719;
+  --ink:#ce2919;
   --cream:#fff4dd;
   --dark:#3c1b13;
   --gold:#ffda50;
-  --pad:3.75vw;
+  --pad:clamp(3vw,6.45svh,3.75vw);
   --serif:"Abhaya Libre","Abhaya Fallback",serif;
   --ease:cubic-bezier(.18,.75,.19,1);
   scroll-behavior:smooth;
@@ -74,7 +75,7 @@ header,.brand,nav,.pill,.controls,.counter,.scroll,.kicker,.legal,.addresses,.br
 /* Vetrina */
 #home {
   height:100svh;
-  min-height:max(640px,48vw);
+  min-height:max(620px,42vw);
   position:relative;
   overflow:hidden;
   isolation:isolate;
@@ -87,10 +88,10 @@ header {
   justify-content:space-between;
   height:12%;
   z-index:5;
-  border-bottom:1px solid;
+
 }
-.brand {font-size:clamp(24px,1.9vw,38px);line-height:.76;gap:8px;letter-spacing:-.035em}
-.brand img {width:clamp(42px,3.55vw,74px);transition:transform .4s var(--ease)}
+.brand {font:23px/.95 Anton;text-transform:uppercase;gap:7px;letter-spacing:-.02em}
+.brand img {width:54px;transition:transform .4s var(--ease)}
 .brand:hover img {transform:translateY(-4px) rotate(-12deg)}
 nav,.scroll {position:absolute;left:50%;transform:translateX(-50%)}
 nav {gap:2vw;font-size:clamp(16px,1.2vw,22px);letter-spacing:-.03em;font-weight:800}
@@ -109,19 +110,17 @@ nav a:after,.legal a:after,.addresses a:after {
 nav a:hover:after,.legal a:hover:after,.addresses a:hover:after {transform:scaleX(1)}
 .pill.top {height:clamp(43px,3.45vw,62px);gap:1.15em}
 #menu {display:none}
-h1 {
+#home h1 {
   position:absolute;
-  top:15%;
-  width:100%;
-  text-align:center;
-  padding-right:.013em;
-  font-size:13.73vw;
-  line-height:.83;
-  letter-spacing:-.022em;
-  word-spacing:.01em;
-  white-space:nowrap;
+  top:17%;
+  height:31%;
+  inset-inline:var(--pad);
+  font:800 100px var(--serif);
+  letter-spacing:-.028em;
   pointer-events:none;
 }
+h1 svg {width:100%;height:100%;fill:currentColor;overflow:visible}
+h1 svg:not(:first-child) {position:absolute;top:0;visibility:hidden}
 .stage {
   position:absolute;
   top:60%;
@@ -194,11 +193,11 @@ h1 {
 }
 .seasoning i:before {content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#2c180988 0deg,transparent 15deg,#38201277 26deg);opacity:.8}
 .seal {
-  width:19.5%;
+  width:16%;
   height:auto;
   position:absolute;
   top:50%;
-  right:12%;
+  right:18%;
   rotate:13deg;
   color:#b32013;
   filter:drop-shadow(1px 4px 2px #310e0036);
@@ -206,11 +205,11 @@ h1 {
 }
 .stage:hover .seal {transform:rotate(13deg)}
 .seal text {fill:currentColor;text-anchor:middle;font:800 16px DM;letter-spacing:.08em}
-.seal .hundred {font:800 45px var(--serif);letter-spacing:-.043em}
+.seal .hundred {font:46px Anton;letter-spacing:-.03em}
 .note {
   position:absolute;
-  top:54%;
-  left:68.5%;
+  top:62%;
+  left:calc(50% + min(16vw,28svh));
   font:clamp(27px,2.4vw,50px)/1 Hand;
   letter-spacing:-.055em;
   rotate:6deg;
@@ -223,7 +222,7 @@ h1 {
 .note:hover svg {transform:translate(-6px,-6px)}
 .copy,.controls,.scroll {position:absolute;bottom:var(--low)}
 .copy {left:var(--pad)}
-.copy p {font:800 clamp(28px,2.75vw,62px)/.98 var(--serif);letter-spacing:-.027em;margin-bottom:.82em}
+.copy p {font:800 clamp(19px,1.85vw,4svh)/1.1 DM,Arial,sans-serif;letter-spacing:-.05em;margin-bottom:1em}
 .copy svg {transform:rotate(90deg)}
 .copy .under svg {transform:none;top:82%;left:-6%;width:111%}
 .copy a:hover svg {transform:rotate(90deg) translateX(4px)}
@@ -272,7 +271,7 @@ figure {min-width:0;position:relative}
 .zone.active {cursor:pointer}
 .marker {color:#fff;pointer-events:none;transition:opacity .22s}
 .exploring .marker,.board:has(.landing) .marker {opacity:0}
-.zone.active:focus-visible,.board:not(.exploring) .zone:focus-visible {stroke:var(--gold);stroke-width:5;stroke-dasharray:10 6}
+.zone.active:focus-visible {stroke:var(--gold);stroke-width:5;stroke-dasharray:10 6}
 figcaption,#hint,.selection,.details,.ask,.reset {display:flex;align-items:center}
 figcaption {min-height:54px;padding-top:.45vw;font-size:clamp(14px,1.04vw,20px)}
 #hint {gap:9px}
@@ -355,15 +354,15 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   .touch-hint {display:inline}
 }
 @media (max-aspect-ratio:13/10) {
-  .stage {width:53vw;top:56%}
-  h1 {top:18%}
+  .stage {width:53vw;top:59%}
   .note {left:72%}
 }
 @media (min-width:761px) and (max-aspect-ratio:1/1) {
   #home {height:86svh}
-  .stage {width:65vw;top:54%}
+  #home h1 {height:24%}
+  .stage {width:65vw;top:55%}
   .note {top:47%;left:74%;font-size:2.85vw}
-  .copy p {font-size:3.3vw}
+  .copy p {font-size:2.55vw}
   .scroll {display:none}
 }
 @media (max-width:980px) {
@@ -383,7 +382,7 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   :root {--pad:5vw}
   #home {min-height:640px;--low:5%}
   header {height:10%;gap:10px}
-  .brand {margin-right:auto;gap:6px;font-size:21px}
+  .brand {margin-right:auto;gap:6px;font-size:17px}
   .brand img {width:38px}
   .pill.top {height:40px;padding:0 14px;gap:10px;font-size:14px}
   .pill.top svg {width:18px}
@@ -392,14 +391,12 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   #menu[aria-expanded=true] span {height:0;border-bottom:none;rotate:135deg}
   nav {display:none}
   nav.open {display:flex;flex-direction:column;top:100%;background:var(--ink);color:var(--cream);gap:10px;width:100%;padding:30px 0;font:800 36px var(--serif)}
-  h1 {top:14%;font-size:23.86vw;line-height:.78}
-  h1 span {display:block}
   .stage {width:min(97vw,49svh);top:53%}
   .stage:before {bottom:0}
   .note {top:68%;left:auto;right:9%;font-size:clamp(22px,5.9vw,34px);gap:2vw}
   .note svg {width:12vw}
   .seal {width:21%;right:9%}
-  .copy p {font-size:clamp(22px,5.9vw,32px);line-height:1;margin-bottom:.8em}
+  .copy p {font-size:clamp(16px,4.35vw,25px);line-height:1;margin-bottom:.8em}
   .pill {height:46px;gap:14px;padding:0 17px;font-size:15px}
   .pill svg {width:20px}
   .round {width:46px}
@@ -440,18 +437,23 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   article .pill {font-size:15px;height:46px;margin-bottom:24px}
   .browse {padding-top:13px}
 }
+@media (max-width:760px) and (max-aspect-ratio:2/3) {
+  #home h1 {top:12%;height:15%}
+  h1 svg:first-child {visibility:hidden}
+  h1 svg:not(:first-child) {visibility:visible}
+  h1 svg:last-child {width:72%;left:14%;top:104%}
+}
 @media (max-width:760px) and (min-aspect-ratio:2/3) {
-  h1 {top:15%;font-size:13.3vw}
-  h1 span {display:inline}
+  #home h1 {height:23%;top:14%}
   .stage {width:min(75vw,61svh);top:48%}
   .note {top:62%;font-size:23px}
-  .copy p {font-size:24px}
+  .copy p {font-size:18px}
 }
 @media (max-width:370px) {
   .brand img {width:33px}
-  .brand {font-size:18px;gap:4px}
+  .brand {font-size:15px;gap:4px}
   .controls .round {width:40px}
-  .copy p {font-size:20px}
+  .copy p {font-size:15px}
   .pill {height:40px;font-size:14px;gap:8px;padding:0 12px}
   .selection {gap:5px;font-size:12px}
   .selection span {font-size:18px}
@@ -460,11 +462,11 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
 @media (max-height:620px) and (min-width:610px) {
   #home {min-height:max(380px,44vw);--low:6%}
   header {height:max(58px,13%)}
-  h1 {top:max(70px,16%)}
+  #home h1 {top:17%;height:29%}
   .stage {width:76svh;top:62%}
   .note {top:52%;right:auto;left:71%;font-size:2.8vw;gap:1vw}
   .note svg {width:6vw}
-  .copy p {font-size:clamp(20px,2.7vw,32px);margin-bottom:.55em}
+  .copy p {font-size:clamp(15px,2.1vw,25px);margin-bottom:.55em}
   .pill,.pill.top {height:38px;font-size:14px;gap:10px;padding:0 15px}
   .round {width:40px}
   .scroll {display:none}
@@ -487,9 +489,8 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
 }
 @media (min-aspect-ratio:21/10) and (min-height:621px) {
   #home {min-height:600px}
-  h1 {top:14%}
-  .stage {top:65%;width:70svh}
-  .note {left:65%;top:58%}
+  .stage {top:60%;width:78svh}
+  .note {left:63%;top:62%}
   .scroll {display:none}
 }
 @media (max-height:620px) and (max-width:609px) {

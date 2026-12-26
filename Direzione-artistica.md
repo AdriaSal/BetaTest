@@ -1,6 +1,6 @@
 # Il banco di Adriatica Salumi
 
-La vetrina usa Abhaya Libre per il nome, i titoli e i testi editoriali, con DM Sans per i comandi e Kalam per le annotazioni. I font sono distribuiti in locale con le rispettive licenze.
+La vetrina usa Abhaya Libre per il nome, i titoli e i testi editoriali, con Anton per il logo e il bollino, DM Sans per il messaggio sulle forniture e i comandi e Kalam per le annotazioni. I font sono distribuiti in locale con le rispettive licenze.
 
 ## Fotografie
 

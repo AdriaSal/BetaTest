@@ -7,9 +7,9 @@ const modal = $('dialog')
 
 const products = {
   salsiccia: {
-    name: 'Salsicce', label: 'Le salsicce',
-    varieties: 'Piccante, mignon, sale e pepe',
-    description: 'Sale e pepe per chi ama il gusto classico, piccante per chi lo preferisce deciso. C’è anche la mignon, la più piccola del banco.',
+    name: 'Salsicce', label: 'La Salsiccia',
+    varieties: 'Classica, sale e pepe, piccante, mignon e altre varietà',
+    description: 'In foto, la nostra salsiccia classica. Produciamo anche le varianti sale e pepe, piccante e mignon. Contattaci per conoscere le altre varietà.',
     position: '62%'
   },
   luganega: {
@@ -42,6 +42,20 @@ function play(element, frames, duration = 650) {
 }
 
 // Vetrina
+// Adatta la superficie inchiostrata di ogni riga alla cornice del manifesto.
+function fitTitle() {
+  const ctx = document.createElement('canvas').getContext('2d')
+  ctx.font = '800 100px "Abhaya Libre", serif'
+  for (const svg of all('h1 svg')) {
+    const line = svg.firstElementChild
+    const box = ctx.measureText(line.textContent)
+    const top = 95 - box.actualBoundingBoxAscent
+    const height = box.actualBoundingBoxAscent + box.actualBoundingBoxDescent
+    svg.setAttribute('viewBox', [0, top, line.getComputedTextLength(), height].join(' '))
+  }
+}
+fitTitle()
+document.fonts.ready.then(fitTitle)
 const home = $('#home')
 const stage = $('.stage')
 const food = $('.food')
@@ -201,7 +215,10 @@ function openProduct(id) {
 $('dialog .prev').onclick = () => showProduct(step(opened,-1))
 $('dialog .next').onclick = () => showProduct(step(opened,1))
 $('.close').onclick = () => modal.close()
-modal.onclose = syncTimer
+modal.onclose = () => {
+  selectCut(null)
+  syncTimer()
+}
 modal.onclick = event => {
   if (event.target !== modal) return
   const rect = modal.getBoundingClientRect()
@@ -219,7 +236,7 @@ const cuts = {
   rolle: [745,498],
   fegatini: [1202,352]
 }
-const labels = {piccante:'Salsiccia piccante', fegatini:'Fegatini'}
+const labels = {salsiccia:'Salsiccia classica', piccante:'Salsiccia piccante', fegatini:'Fegatini'}
 const choices = new Map()
 const zones = new Map()
 let selected = null
@@ -267,7 +284,7 @@ for (const [id, [x, y]] of Object.entries(cuts)) {
   svgChild(zone, 'use', {href})
   svgChild(zone, 'use', {href:'#mark', x, y, class:'marker'})
   zones.set(id, {zone, lift})
-  zone.onpointerenter = event => {
+  zone.onpointermove = event => {
     if (event.pointerType === 'mouse' && document.activeElement !== $('.ask')) selectCut(id, true)
   }
   zone.onfocus = () => { if (zone.matches(':focus-visible')) selectCut(id) }
@@ -300,7 +317,7 @@ ids.forEach((id, index) => {
   const varieties = product.varieties ? '<span class="variants">' + product.varieties + '</span>' : ''
   button.innerHTML = '<small>' + number(index + 1) + '</small><span>' + product.name + varieties +
     '</span><svg aria-hidden="true"><use href="#arrow"/></svg>'
-  button.onpointerenter = event => { if (event.pointerType === 'mouse') selectCut(id, true) }
+  button.onpointermove = event => { if (event.pointerType === 'mouse') selectCut(id, true) }
   button.onfocus = () => { if (button.matches(':focus-visible')) selectCut(id) }
   button.onclick = () => {
     selectCut(id)
