@@ -120,7 +120,7 @@ nav a:hover:after,.legal a:hover:after,.addresses a:hover:after {transform:scale
   pointer-events:none;
 }
 h1 svg {width:100%;height:100%;fill:currentColor;overflow:visible}
-h1 svg:not(:first-child) {position:absolute;top:0;visibility:hidden}
+h1 svg:not(:first-of-type) {position:absolute;top:0;visibility:hidden}
 .stage {
   position:absolute;
   top:60%;
@@ -284,8 +284,9 @@ figcaption {min-height:54px;padding-top:.45vw;font-size:clamp(14px,1.04vw,20px)}
 .details svg,.ask svg {width:19px;rotate:-45deg}
 .reset {justify-content:center;width:40px;height:40px}
 .details:hover,.ask:hover,.reset:hover {color:var(--gold)}
+.choices h3 {margin:0}
 .choices {border-bottom:1px solid #fff4dd85;margin-bottom:54px}
-.choices button {
+.choices a {
   display:flex;
   gap:1.8vw;
   align-items:center;
@@ -300,8 +301,8 @@ figcaption {min-height:54px;padding-top:.45vw;font-size:clamp(14px,1.04vw,20px)}
 .choices small {font:800 clamp(12px,1vw,20px) DM;letter-spacing:0;font-variant-numeric:tabular-nums}
 .variants {display:block;font:500 clamp(14px,1.12vw,22px)/1.3 DM;letter-spacing:-.02em;margin-top:.35em}
 .choices svg {margin-left:auto;width:2.4vw;height:auto;aspect-ratio:1;rotate:-45deg;transition:rotate .4s}
-.choices button:is(.active,:focus-visible) {color:var(--gold);padding-left:1.5vw}
-.choices button:is(.active,:focus-visible) svg {rotate:0deg}
+.choices a:is(.active,:focus-visible) {color:var(--gold);padding-left:1.5vw}
+.choices a:is(.active,:focus-visible) svg {rotate:0deg}
 
 /* Azienda e contatti */
 #azienda {padding:8.5vw var(--pad) 0;text-align:center;overflow:hidden}
@@ -326,7 +327,7 @@ footer h2 a:hover svg {transform:rotate(0)}
 
 /* Scheda prodotto */
 html:has(dialog[open]) {overflow:hidden}
-dialog {
+dialog,.sheet {
   background:var(--cream);
   color:inherit;
   border:none;
@@ -335,19 +336,19 @@ dialog {
   padding:0;
   max-height:91svh;
 }
-dialog[open] {display:grid;grid-template-columns:46% 1fr}
+dialog[open],.sheet {display:grid;grid-template-columns:46% 1fr}
 dialog::backdrop {background:#2b100ad1;backdrop-filter:blur(5px)}
 .close {z-index:1;position:absolute;right:16px;top:16px;background:var(--cream);width:44px}
 .portrait {position:relative;background:#292428;min-height:min(70svh,650px);overflow:hidden}
 .portrait img {position:absolute;inset:0;height:100%;object-position:center 67%}
 article {padding:clamp(28px,4vw,60px);padding-top:72px;display:flex;flex-direction:column;justify-content:center}
-article h2 {font-size:clamp(56px,6.1vw,90px)}
+article :is(h1,h2) {font-size:clamp(56px,6.1vw,90px)}
 article .kicker {margin-top:auto;margin-bottom:20px}
 .description p {font-size:clamp(21px,1.85vw,29px);margin:20px 0 32px}
 article .pill {font-size:16px;height:50px;margin-bottom:40px}
 .browse {margin-top:auto;padding-top:18px;border-top:1px solid;gap:8px}
 .browse span {margin-right:auto;letter-spacing:.06em;font-weight:800}
-.browse button {width:44px}
+.browse .round {width:44px}
 
 @media (hover:none), (pointer:coarse) {
   .mouse-hint {display:none}
@@ -372,7 +373,7 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   .catalog {grid-template-columns:51% 45%}
   .controls {gap:6px}
   .counter {gap:8px}
-  .choices button {padding:1.55vw 0}
+  .choices a {padding:1.55vw 0}
   .choices svg {width:25px}
   .variants {font-size:13px}
   .selection {gap:8px}
@@ -413,8 +414,9 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   .intro p {margin:24px 0 0;font-size:clamp(20px,5.5vw,26px)}
   .catalog {margin-top:30px}
   figcaption {min-height:48px;font-size:13px}
-  .choices {margin:20px 0 0}
-  .choices button {font-size:clamp(32px,8.5vw,55px);padding:16px 0;gap:4vw}
+  .choices h3 {margin:0}
+.choices {margin:20px 0 0}
+  .choices a {font-size:clamp(32px,8.5vw,55px);padding:16px 0;gap:4vw}
   .choices small {width:1.4em}
   #azienda {padding-bottom:0}
   #azienda h2 {font-size:13.4vw}
@@ -425,13 +427,13 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   .legal,.addresses {align-items:flex-start;flex-direction:column;margin-top:30px;padding-top:24px}
   .legal {font-size:13px}
   footer h2 {font-size:14.4vw}
-  dialog {width:min(92vw,480px)}
-  dialog[open] {display:block}
+  dialog,.sheet {width:min(92vw,480px)}
+  dialog[open],.sheet {display:block}
   .portrait {min-height:0;height:min(67vw,36svh)}
   .portrait img {height:100%}
   .close {right:10px;top:10px;border:none}
   article {padding:24px}
-  article h2 {font-size:clamp(42px,12vw,64px)}
+  article :is(h1,h2) {font-size:clamp(42px,12vw,64px)}
   article .kicker {margin-bottom:10px}
   .description p {margin:12px 0 20px;font-size:20px}
   article .pill {font-size:15px;height:46px;margin-bottom:24px}
@@ -439,8 +441,8 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
 }
 @media (max-width:760px) and (max-aspect-ratio:2/3) {
   #home h1 {top:12%;height:15%}
-  h1 svg:first-child {visibility:hidden}
-  h1 svg:not(:first-child) {visibility:visible}
+  h1 svg:first-of-type {visibility:hidden}
+  h1 svg:not(:first-of-type) {visibility:visible}
   h1 svg:last-child {width:72%;left:14%;top:104%}
 }
 @media (max-width:760px) and (min-aspect-ratio:2/3) {
@@ -475,13 +477,13 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   .autoplay {position:static;width:32px}
   .autoplay svg {width:30px}
   .autoplay:before {width:27px}
-  dialog {width:min(94vw,850px);max-height:94svh}
-  dialog[open] {display:grid;grid-template-columns:42% 1fr}
+  dialog,.sheet {width:min(94vw,850px);max-height:94svh}
+  dialog[open],.sheet {display:grid;grid-template-columns:42% 1fr}
   .portrait {height:auto;min-height:min(86svh,480px)}
   article {padding:22px}
   .close {right:10px;top:10px;width:36px}
   article .kicker {margin-bottom:14px;font-size:10px}
-  article h2 {font-size:clamp(39px,5.4vw,60px)}
+  article :is(h1,h2) {font-size:clamp(39px,5.4vw,60px)}
   .description p {font-size:19px;margin:12px 0 16px}
   article .pill {height:40px;margin-bottom:16px;font-size:14px}
   .browse {padding-top:10px}
@@ -501,3 +503,16 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
 @media (prefers-reduced-motion:reduce) {
   *,*:before,*:after {scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.product-page {background:var(--dark);padding:4svh 0;min-height:100svh;display:grid;align-content:center}
+.product-page .sheet {position:relative;margin:auto;max-height:none}
+.product-page .legal {margin:20px auto 0;width:min(92vw,1040px);padding-top:16px;color:var(--cream)}
+.product-page .description p+p {font:500 16px/1.45 DM,Arial,sans-serif}
+.product-page .portrait img {height:100%}
+.product-page .portrait {min-width:0}
+.product-page article {min-width:0}
+.product-page .kicker {letter-spacing:.07em}
+.policy-main p+p {margin-top:1em}
+.policy-main p {font-size:clamp(20px,1.65vw,26px);line-height:1.35;overflow-wrap:anywhere}
+.policy-main h2 {line-height:1}

@@ -8,28 +8,22 @@ const modal = $('dialog')
 const products = {
   salsiccia: {
     name: 'Salsicce', label: 'La Salsiccia',
-    varieties: 'Classica, sale e pepe, piccante, mignon e altre varietà',
-    description: 'In foto, la nostra salsiccia classica. Produciamo anche le varianti sale e pepe, piccante e mignon. Contattaci per conoscere le altre varietà.',
     position: '62%'
   },
   luganega: {
     name: 'Luganega', label: 'La luganega',
-    description: 'La riconosci dalla spirale. È la nostra salsiccia lunga e sottile, dal gusto delicato e dalla consistenza morbida.',
     position: '76%'
   },
   hamburger: {
     name: 'Hamburger', label: 'Gli hamburger',
-    description: 'Una grana ben visibile e il gusto pieno della carne fresca. I nostri hamburger sono di suino italiano.',
     position: '49%'
   },
   spiedini: {
     name: 'Spiedini', label: 'Gli spiedini',
-    description: 'Bocconi di suino, pancetta e salsiccia. Tre consistenze diverse, tutte sullo stesso spiedino.',
     position: '61%'
   },
   rolle: {
     name: 'Rollè', label: 'Il rollè',
-    description: 'L’arrosto della domenica. Un cuore di carne di suino, una fascia di pancetta e il profumo del rosmarino.',
     position: '59%'
   }
 }
@@ -196,10 +190,10 @@ function showProduct(index) {
   const product = products[id]
   const portrait = $('.portrait img')
   portrait.src = 'assets/scheda-' + id + '.webp'
-  portrait.alt = product.name
+  portrait.alt = slides[opened].querySelector('img').alt
   portrait.style.objectPosition = 'center ' + product.position
   $('#product-name').textContent = product.name
-  $('.description p').textContent = product.description
+  for (const text of all('dialog [data-product]')) text.hidden = text.dataset.product !== id
   $('.browse span').textContent = number(index + 1) + ' / ' + number(ids.length)
   $('dialog a').href = 'mailto:info@adriasal.it?subject=' + encodeURIComponent('Informazioni su ' + product.name)
   modal.scrollTop = 0
@@ -310,22 +304,19 @@ $('figure').onpointerleave = event => {
 $('.details').onclick = () => openProduct(cardFor(selected))
 $('.reset').onclick = () => selectCut(null)
 
-ids.forEach((id, index) => {
-  const product = products[id]
-  const button = document.createElement('button')
-  button.setAttribute('aria-haspopup', 'dialog')
-  const varieties = product.varieties ? '<span class="variants">' + product.varieties + '</span>' : ''
-  button.innerHTML = '<small>' + number(index + 1) + '</small><span>' + product.name + varieties +
-    '</span><svg aria-hidden="true"><use href="#arrow"/></svg>'
-  button.onpointermove = event => { if (event.pointerType === 'mouse') selectCut(id, true) }
-  button.onfocus = () => { if (button.matches(':focus-visible')) selectCut(id) }
-  button.onclick = () => {
+// I link funzionano anche senza JavaScript e in una nuova scheda.
+for (const link of all('.choices a')) {
+  const id = link.dataset.id
+  link.onpointermove = event => { if (event.pointerType === 'mouse') selectCut(id, true) }
+  link.onfocus = () => { if (link.matches(':focus-visible')) selectCut(id) }
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0 || !modal.showModal) return
+    event.preventDefault()
     selectCut(id)
     openProduct(id)
   }
-  choices.set(id, button)
-  $('.choices').append(button)
-})
+  choices.set(id, link)
+}
 $('.choices').onpointerleave = event => {
   if (event.pointerType === 'mouse' && !modal.open) selectCut(null)
 }
