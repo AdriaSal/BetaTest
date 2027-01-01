@@ -5,7 +5,7 @@
 @font-face{font-family:"Abhaya Fallback";src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT");font-weight:800;size-adjust:93%}
 @font-face{font-family:DM;src:url(assets/dm.ttf);font-weight:500;font-display:swap}
 @font-face{font-family:DM;src:url(assets/bold.ttf);font-weight:800;font-display:swap}
-@font-face{font-family:Hand;src:url(assets/hand.ttf);font-display:swap}
+@font-face{font-family:Hand;src:url(assets/hand-latin.woff2) format("woff2");font-display:swap}
 
 :root {
   --ink:#ce2919;
@@ -16,8 +16,11 @@
   --serif:"Abhaya Libre","Abhaya Fallback",serif;
   --ease:cubic-bezier(.18,.75,.19,1);
   scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
 }
 * {box-sizing:border-box}
+html,body {overflow-x:clip}
 body,h1,h2,p,figure {margin:0}
 body {background:var(--cream);color:var(--ink);font:500 16px DM,Arial,sans-serif}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:7;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h170v170H0z' opacity='.9'/%3E%3C/svg%3E");opacity:.155;mix-blend-mode:multiply}
@@ -72,12 +75,34 @@ header,.brand,nav,.pill,.controls,.counter,.scroll,.kicker,.legal,.addresses,.br
 .under {position:relative;display:inline-block}
 .under svg {position:absolute;left:0;top:88%;width:105%;height:.18em;rotate:-3deg}
 
+/* Il marchio si riempie senza spostare la vetrina sottostante. */
+.loader {
+  position:fixed;
+  inset:0;
+  z-index:8;
+  display:grid;
+  place-items:center;
+  background:var(--cream);
+  visibility:hidden;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .32s,visibility 0s .32s;
+}
+.loader:before,.loader img {grid-area:1/1;width:clamp(72px,20vmin,116px);aspect-ratio:240/239}
+.loader:before {content:"";background:url(assets/logo.webp) center/contain no-repeat;opacity:.2}
+.loading {overflow:hidden;scrollbar-gutter:stable}
+.loading :is(main,footer) {visibility:hidden}
+.loading .loader {visibility:visible;opacity:1;pointer-events:auto;touch-action:none;transition:none}
+.loading .loader img {animation:fill-logo .58s cubic-bezier(.45,0,.2,1) both}
+@keyframes fill-logo {from {clip-path:inset(100% 0 0)} to {clip-path:inset(0)}}
+
 /* Vetrina */
 #home {
-  height:100svh;
-  min-height:max(620px,42vw);
+  height:100vh;
+  height:100dvh;
   position:relative;
   overflow:hidden;
+  overflow:clip;
   isolation:isolate;
   --low:6%;
   --product-size:65%;
@@ -119,7 +144,7 @@ nav a:hover:after,.legal a:hover:after,.addresses a:hover:after {transform:scale
   letter-spacing:-.028em;
   pointer-events:none;
 }
-h1 svg {width:100%;height:100%;fill:currentColor;overflow:visible}
+h1 svg {width:100%;height:100%;fill:currentColor;overflow:visible;text-rendering:geometricPrecision}
 h1 svg:not(:first-of-type) {position:absolute;top:0;visibility:hidden}
 .stage {
   position:absolute;
@@ -252,7 +277,7 @@ h1 svg:not(:first-of-type) {position:absolute;top:0;visibility:hidden}
 }
 .intro,.catalog {display:grid;justify-content:space-between;align-items:center}
 .intro {grid-template-columns:59% 37%}
-.intro h2 {white-space:nowrap;font-size:8.4vw}
+.intro h2 {font-size:8.4vw}
 .intro .under svg {color:var(--gold)}
 .intro p {font:600 clamp(21px,1.84vw,40px)/1.07 var(--serif);letter-spacing:-.02em}
 #prodotti .kicker svg {color:var(--gold)}
@@ -300,7 +325,7 @@ figcaption {min-height:54px;padding-top:.45vw;font-size:clamp(14px,1.04vw,20px)}
 }
 .choices small {font:800 clamp(12px,1vw,20px) DM;letter-spacing:0;font-variant-numeric:tabular-nums}
 .variants {display:block;font:500 clamp(14px,1.12vw,22px)/1.3 DM;letter-spacing:-.02em;margin-top:.35em}
-.choices svg {margin-left:auto;width:2.4vw;height:auto;aspect-ratio:1;rotate:-45deg;transition:rotate .4s}
+.choices svg {margin-left:auto;margin-right:.5vw;width:2.4vw;height:auto;aspect-ratio:1;rotate:-45deg;transition:rotate .4s}
 .choices a:is(.active,:focus-visible) {color:var(--gold);padding-left:1.5vw}
 .choices a:is(.active,:focus-visible) svg {rotate:0deg}
 
@@ -320,6 +345,7 @@ footer h2 a:hover svg {transform:rotate(0)}
 .addresses {font:600 clamp(21px,2vw,42px)/1.1 var(--serif);letter-spacing:-.03em}
 .addresses small {display:block;margin-bottom:12px;font-family:DM,Arial,sans-serif}
 .legal {font-size:14px}
+.addresses>*,.legal>*,.policy-main,article {min-width:0;overflow-wrap:anywhere}
 .policy-main {padding:8vw;max-width:990px;margin:auto}
 .policy-main h1,.policy-main h2 {position:static;width:auto;white-space:normal;text-align:left;font-size:clamp(38px,7vw,80px);margin:35px 0 20px}
 .policy-main h2 {font-size:34px}
@@ -359,7 +385,6 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   .note {left:72%}
 }
 @media (min-width:761px) and (max-aspect-ratio:1/1) {
-  #home {height:86svh}
   #home h1 {height:24%}
   .stage {width:65vw;top:55%}
   .note {top:47%;left:74%;font-size:2.85vw}
@@ -368,20 +393,21 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
 }
 @media (max-width:980px) {
   .scroll {display:none}
+  .copy p {font-size:clamp(17px,2.25vw,19px)}
   .intro {grid-template-columns:55% 41%}
   .intro h2 {font-size:7.85vw}
   .catalog {grid-template-columns:51% 45%}
   .controls {gap:6px}
   .counter {gap:8px}
   .choices a {padding:1.55vw 0}
-  .choices svg {width:25px}
+  .choices svg {width:25px;margin-right:6px}
   .variants {font-size:13px}
   .selection {gap:8px}
   .selection span {font-size:21px}
 }
 @media (max-width:760px) {
   :root {--pad:5vw}
-  #home {min-height:640px;--low:5%}
+  #home {--low:max(5%,env(safe-area-inset-bottom))}
   header {height:10%;gap:10px}
   .brand {margin-right:auto;gap:6px;font-size:17px}
   .brand img {width:38px}
@@ -392,7 +418,7 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   #menu[aria-expanded=true] span {height:0;border-bottom:none;rotate:135deg}
   nav {display:none}
   nav.open {display:flex;flex-direction:column;top:100%;background:var(--ink);color:var(--cream);gap:10px;width:100%;padding:30px 0;font:800 36px var(--serif)}
-  .stage {width:min(97vw,49svh);top:53%}
+  .stage {width:min(97vw,49dvh);top:53%}
   .stage:before {bottom:0}
   .note {top:68%;left:auto;right:9%;font-size:clamp(22px,5.9vw,34px);gap:2vw}
   .note svg {width:12vw}
@@ -439,15 +465,15 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   article .pill {font-size:15px;height:46px;margin-bottom:24px}
   .browse {padding-top:13px}
 }
-@media (max-width:760px) and (max-aspect-ratio:2/3) {
+@media (max-width:760px) and (max-aspect-ratio:2/3) and (min-height:541px) {
   #home h1 {top:12%;height:15%}
   h1 svg:first-of-type {visibility:hidden}
   h1 svg:not(:first-of-type) {visibility:visible}
   h1 svg:last-child {width:72%;left:14%;top:104%}
 }
-@media (max-width:760px) and (min-aspect-ratio:2/3) {
+@media (max-width:760px) and (aspect-ratio > 2/3) {
   #home h1 {height:23%;top:14%}
-  .stage {width:min(75vw,61svh);top:48%}
+  .stage {width:min(75vw,61dvh);top:48%}
   .note {top:62%;font-size:23px}
   .copy p {font-size:18px}
 }
@@ -461,14 +487,16 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   .selection span {font-size:18px}
   article {padding:20px}
 }
-@media (max-height:620px) and (min-width:610px) {
-  #home {min-height:max(380px,44vw);--low:6%}
-  header {height:max(58px,13%)}
+@media (max-height:620px) and (min-width:520px) {
+  #home {--low:6%}
+  header {height:max(48px,14%)}
+  .brand {font-size:17px}
+  .brand img {width:38px}
   #home h1 {top:17%;height:29%}
-  .stage {width:76svh;top:62%}
+  .stage {width:min(48vw,72dvh);top:60%}
   .note {top:52%;right:auto;left:71%;font-size:2.8vw;gap:1vw}
   .note svg {width:6vw}
-  .copy p {font-size:clamp(15px,2.1vw,25px);margin-bottom:.55em}
+  .copy p {font-size:clamp(13px,2.45vw,15px);margin-bottom:.55em}
   .pill,.pill.top {height:38px;font-size:14px;gap:10px;padding:0 15px}
   .round {width:40px}
   .scroll {display:none}
@@ -477,6 +505,15 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   .autoplay {position:static;width:32px}
   .autoplay svg {width:30px}
   .autoplay:before {width:27px}
+}
+@media (max-height:620px) and (min-width:761px) {
+  .copy p {font-size:min(2.1vw,5dvh)}
+}
+@media (max-height:620px) and (min-width:520px) and (max-width:609px) {
+  .copy .pill {font-size:13px;gap:6px;padding:0 10px}
+  .stage {width:min(44vw,68dvh)}
+}
+@media (max-height:620px) and (min-width:610px) {
   dialog,.sheet {width:min(94vw,850px);max-height:94svh}
   dialog[open],.sheet {display:grid;grid-template-columns:42% 1fr}
   .portrait {height:auto;min-height:min(86svh,480px)}
@@ -490,7 +527,6 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   .browse .round {width:38px}
 }
 @media (min-aspect-ratio:21/10) and (min-height:621px) {
-  #home {min-height:600px}
   .stage {top:60%;width:78svh}
   .note {left:63%;top:62%}
   .scroll {display:none}
@@ -499,6 +535,35 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   article .pill {margin-bottom:15px}
   .portrait {height:33svh}
   .description p {margin:10px 0 16px;font-size:18px}
+}
+@media (max-width:519px) and (max-height:620px) {
+  #home {--low:4%}
+  .copy p {font-size:15px;margin-bottom:9px}
+  .controls .round {width:40px}
+  .copy .pill {height:40px;font-size:14px;padding:0 12px;gap:8px}
+  .autoplay {bottom:calc(100% + 24px)}
+  .counter {bottom:calc(100% + 6px)}
+  .note {font-size:20px;top:68%}
+}
+@media (max-width:519px) and (max-height:540px) {
+  header {height:max(48px,12%)}
+  #home h1 {top:15%;height:21%}
+  .stage {width:51dvh;top:47%}
+  .note {top:63%}
+}
+@media (max-width:519px) and (max-height:455px) {
+  #home {--low:6%}
+  #home h1 {top:max(52px,15%);height:20%}
+  .stage {width:min(47vw,51dvh);top:46%}
+  .note {top:43%;right:5%;gap:1vw;font-size:3.85vw}
+  .note svg {width:6vw}
+  .copy p {font-size:clamp(13px,3.3vw,15px)}
+}
+@media (max-width:319px) {
+  header {gap:5px}
+  .pill.top {padding:0 10px}
+  .pill.top svg,.copy .pill svg {display:none}
+  .copy p {font-size:13px}
 }
 @media (prefers-reduced-motion:reduce) {
   *,*:before,*:after {scroll-behavior:auto!important;transition:none!important;animation:none!important}

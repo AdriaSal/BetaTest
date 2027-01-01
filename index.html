@@ -101,11 +101,25 @@
   <meta name="theme-color" content="#fff4dd">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="icon" href="assets/favicon.png">
-  <link rel="preload" href="assets/volo-salsiccia.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script defer src="app.js?v=6"></script>
+  <link rel="preload" href="assets/logo.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/abhaya-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/volo-salsiccia.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script defer src="app.js?v=7"></script>
 </head>
 <body>
+  <div class="loader" role="status" hidden>
+    <span class="sr-only">Caricamento…</span>
+    <img src="assets/logo.webp" alt="" width="240" height="239">
+  </div>
+  <script>
+    // Lascia accessibili i collegamenti diretti e la pagina anche se app.js non arriva.
+    if (!location.hash || location.hash === '#home') {
+      document.querySelector('.loader').hidden = false
+      document.documentElement.classList.add('loading')
+      setTimeout(() => document.documentElement.classList.remove('loading'), 4000)
+    }
+  </script>
   <svg class="defs" aria-hidden="true">
     <defs>
       <symbol id="arrow" viewBox="0 0 32 32">
@@ -126,7 +140,7 @@
     <section id="home" aria-label="In vetrina" aria-roledescription="carosello">
       <header>
         <a class="brand" href="#home" aria-label="Adriatica Salumi">
-          <img src="assets/favicon.png" width="48" height="48" alt="">
+          <img src="assets/logo.webp" width="240" height="239" alt="">
           <span>Adriatica<br>Salumi</span>
         </a>
         <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
@@ -138,23 +152,34 @@
         <a class="pill top" href="#contatti">Contatti <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </header>
 
-      <h1 aria-label="Adriatica Salumi"><span class="sr-only">Adriatica Salumi</span><svg viewBox="0 35 811.13 61" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="95">ADRIATICA SALUMI</text></svg><svg viewBox="0 35 469.03 61" aria-hidden="true" preserveAspectRatio="none"><text y="95">ADRIATICA</text></svg><svg viewBox="0 35 325.87 61" aria-hidden="true" preserveAspectRatio="none"><text y="95">SALUMI</text></svg></h1>
+      <h1 aria-label="Adriatica Salumi">
+        <span class="sr-only">Adriatica Salumi</span>
+        <svg viewBox="0 35 811.13 61" preserveAspectRatio="none" aria-hidden="true">
+          <text y="95" textLength="811.13" lengthAdjust="spacingAndGlyphs">ADRIATICA SALUMI</text>
+        </svg>
+        <svg viewBox="0 35 469.03 61" preserveAspectRatio="none" aria-hidden="true">
+          <text y="95" textLength="469.03" lengthAdjust="spacingAndGlyphs">ADRIATICA</text>
+        </svg>
+        <svg viewBox="0 35 325.87 61" preserveAspectRatio="none" aria-hidden="true">
+          <text y="95" textLength="325.87" lengthAdjust="spacingAndGlyphs">SALUMI</text>
+        </svg>
+      </h1>
       <div class="stage">
         <div class="food">
           <button class="piece showing" data-id="salsiccia" aria-label="Scopri la salsiccia classica">
             <img src="assets/volo-salsiccia.webp" draggable="false" alt="Salsicce classiche di suino italiano" width="1448" height="1086" fetchpriority="high">
           </button>
           <button class="piece" data-id="luganega" aria-label="Scopri la luganega" inert>
-            <img src="assets/volo-luganega.webp" draggable="false" alt="Luganega fresca a spirale" width="1448" height="1086">
+            <img src="assets/volo-luganega.webp" draggable="false" alt="Luganega fresca a spirale" width="1448" height="1086" fetchpriority="low">
           </button>
           <button class="piece" data-id="hamburger" aria-label="Scopri gli hamburger" inert>
-            <img src="assets/volo-hamburger.webp" draggable="false" alt="Tre hamburger di suino con rosmarino" width="1448" height="1086">
+            <img src="assets/volo-hamburger.webp" draggable="false" alt="Tre hamburger di suino con rosmarino" width="1448" height="1086" fetchpriority="low">
           </button>
           <button class="piece" data-id="spiedini" aria-label="Scopri gli spiedini" inert>
-            <img src="assets/volo-spiedini.webp" draggable="false" alt="Spiedini di suino, pancetta e salsiccia" width="1448" height="1086">
+            <img src="assets/volo-spiedini.webp" draggable="false" alt="Spiedini di suino, pancetta e salsiccia" width="1448" height="1086" fetchpriority="low">
           </button>
           <button class="piece" data-id="rolle" aria-label="Scopri il rollè" inert>
-            <img src="assets/volo-rolle.webp" draggable="false" alt="Rollè di suino con pancetta e rosmarino" width="1448" height="1086">
+            <img src="assets/volo-rolle.webp" draggable="false" alt="Rollè di suino con pancetta e rosmarino" width="1448" height="1086" fetchpriority="low">
           </button>
         </div>
         <div class="seasoning" aria-hidden="true"></div>

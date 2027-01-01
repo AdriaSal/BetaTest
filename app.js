@@ -36,20 +36,6 @@ function play(element, frames, duration = 650) {
 }
 
 // Vetrina
-// Adatta la superficie inchiostrata di ogni riga alla cornice del manifesto.
-function fitTitle() {
-  const ctx = document.createElement('canvas').getContext('2d')
-  ctx.font = '800 100px "Abhaya Libre", serif'
-  for (const svg of all('h1 svg')) {
-    const line = svg.firstElementChild
-    const box = ctx.measureText(line.textContent)
-    const top = 95 - box.actualBoundingBoxAscent
-    const height = box.actualBoundingBoxAscent + box.actualBoundingBoxDescent
-    svg.setAttribute('viewBox', [0, top, line.getComputedTextLength(), height].join(' '))
-  }
-}
-fitTitle()
-document.fonts.ready.then(fitTitle)
 const home = $('#home')
 const stage = $('.stage')
 const food = $('.food')
@@ -76,7 +62,7 @@ pepper.forEach(([x, y, d, blur]) => {
 
 // L’anello del comando segue il tempo effettivo, anche dopo una pausa.
 function syncTimer() {
-  const inactive = document.hidden || modal.open || home.classList.contains('departing') || home.getBoundingClientRect().bottom < innerHeight / 3
+  const inactive = document.documentElement.classList.contains('loading') || document.hidden || modal.open || home.classList.contains('departing') || home.getBoundingClientRect().bottom < innerHeight / 3
   const inspecting = home.querySelector('.piece:focus-visible, .note:focus-visible') ||
     (matchMedia('(hover:hover)').matches && home.querySelector('.piece:hover, .note:hover'))
   if (paused || inactive || inspecting) timer.pause()
@@ -334,6 +320,7 @@ document.addEventListener('click', event => {
   if (!event.target.closest('.catalog,dialog')) selectCut(null)
 })
 document.addEventListener('keydown', event => {
+  if (document.documentElement.classList.contains('loading')) return
   if (event.key === 'Escape' && !modal.open) {
     if ($('#links').classList.contains('open')) $('#menu').focus()
     menu(false)
@@ -414,9 +401,47 @@ function scrollFrame() {
 }
 window.addEventListener('scroll', scrollFrame, {passive:true})
 scrollFrame()
-drawLabel()
-play($('h1'), [{clipPath:'inset(0 0 100%)'}, {clipPath:'inset(-10% 0 -10%)'}], 760)
-play(stage, [{scale:'.78', rotate:'12deg', opacity:0}, {scale:'1', rotate:'0deg', opacity:1}], 850)
+
+// Su una connessione lenta tieni il prodotto in posizione anche dopo il limite del loader.
+async function preparePhoto(photo) {
+  const preview = photo.cloneNode()
+  function showPreview() {
+    preview.src = 'assets/anteprima-salsiccia.webp'
+    photo.replaceWith(preview)
+  }
+  const slow = setTimeout(showPreview, 1600)
+  try {
+    await photo.decode()
+    if (preview.isConnected) preview.replaceWith(photo)
+  } catch {
+    if (photo.isConnected) showPreview()
+    await preview.decode()
+  } finally {
+    clearTimeout(slow)
+  }
+}
+
+async function revealHome() {
+  const root = document.documentElement
+  if (!root.classList.contains('loading')) return
+  // Attendi solo le risorse della prima schermata. Un singolo errore non blocca le altre.
+  await Promise.allSettled([
+    document.fonts.load('800 100px "Abhaya Libre"'),
+    document.fonts.load('23px Anton'),
+    document.fonts.load('800 16px DM'),
+    document.fonts.load('27px Hand'),
+    preparePhoto($('.piece.showing img')),
+    $('.loader img').decode(),
+    ...$('.loader').getAnimations({subtree:true}).map(animation => animation.finished)
+  ])
+  if (root.classList.contains('loading')) {
+    root.classList.remove('loading')
+    drawLabel()
+  }
+  syncTimer()
+}
+revealHome()
+
 const underline = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (entry.isIntersecting) {
