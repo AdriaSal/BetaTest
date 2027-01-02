@@ -169,21 +169,41 @@ food.onclick = event => {
 }
 
 // Schede
+// Ogni scheda ha una foto indipendente, con il ritaglio già impostato.
+const portraits = new Map()
+function productPhoto(id, priority) {
+  let photo = portraits.get(id)
+  if (!photo) {
+    photo = new Image()
+    const source = slides[ids.indexOf(id)].querySelector('img')
+    photo.alt = source.alt
+    photo.style.opacity = '0'
+    photo.onload = () => { photo.style.opacity = '1' }
+    photo.style.objectPosition = 'center ' + products[id].position
+    photo.onerror = () => {
+      portraits.delete(id)
+      photo.onerror = null
+      photo.style.objectFit = 'contain'
+      photo.src = source.src
+    }
+    photo.fetchPriority = priority
+    photo.src = 'assets/scheda-' + id + '.webp'
+    portraits.set(id, photo)
+  }
+  return photo
+}
+
 let opened = 0
 function showProduct(index) {
   opened = index
   const id = ids[opened]
   const product = products[id]
-  const portrait = $('.portrait img')
-  portrait.src = 'assets/scheda-' + id + '.webp'
-  portrait.alt = slides[opened].querySelector('img').alt
-  portrait.style.objectPosition = 'center ' + product.position
+  $('.portrait').replaceChildren(productPhoto(id, 'high'))
   $('#product-name').textContent = product.name
   for (const text of all('dialog [data-product]')) text.hidden = text.dataset.product !== id
   $('.browse span').textContent = number(index + 1) + ' / ' + number(ids.length)
   $('dialog a').href = 'mailto:info@adriasal.it?subject=' + encodeURIComponent('Informazioni su ' + product.name)
   modal.scrollTop = 0
-  play(portrait, [{transform:'scale(1.08)'}, {transform:'none'}], 800)
   play($('.description'), [{opacity:0,translate:'0 10px'}, {opacity:1,translate:'0 0'}], 420)
 }
 function openProduct(id) {
@@ -440,7 +460,10 @@ async function revealHome() {
   }
   syncTimer()
 }
-revealHome()
+revealHome().then(() => {
+  if (navigator.connection?.saveData) return
+  for (const id of ids) productPhoto(id, 'low')
+})
 
 const underline = new IntersectionObserver(entries => {
   for (const entry of entries) {
