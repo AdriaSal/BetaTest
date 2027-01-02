@@ -177,12 +177,15 @@ function productPhoto(id, priority) {
     photo = new Image()
     const source = slides[ids.indexOf(id)].querySelector('img')
     photo.alt = source.alt
-    photo.style.opacity = '0'
-    photo.onload = () => { photo.style.opacity = '1' }
+    photo.hidden = true
+    photo.onload = () => {
+      photo.hidden = false
+      if (photo.isConnected) $('.portrait .loader')?.remove()
+    }
     photo.style.objectPosition = 'center ' + products[id].position
     photo.onerror = () => {
       portraits.delete(id)
-      photo.onerror = null
+      photo.onerror = photo.onload
       photo.style.objectFit = 'contain'
       photo.src = source.src
     }
@@ -193,12 +196,24 @@ function productPhoto(id, priority) {
   return photo
 }
 
+const photoLoader = $('.loader').cloneNode(true)
+photoLoader.hidden = false
+let loaderTimer
 let opened = 0
 function showProduct(index) {
   opened = index
   const id = ids[opened]
   const product = products[id]
-  $('.portrait').replaceChildren(productPhoto(id, 'high'))
+  const frame = $('.portrait')
+  const photo = productPhoto(id, 'high')
+  clearTimeout(loaderTimer)
+  frame.replaceChildren(photo)
+  // Evita un lampo del logo per le foto già in cache.
+  if (photo.hidden) {
+    loaderTimer = setTimeout(() => {
+      if (modal.open && photo.hidden && frame.contains(photo)) frame.append(photoLoader)
+    }, 150)
+  }
   $('#product-name').textContent = product.name
   for (const text of all('dialog [data-product]')) text.hidden = text.dataset.product !== id
   $('.browse span').textContent = number(index + 1) + ' / ' + number(ids.length)

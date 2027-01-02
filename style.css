@@ -93,7 +93,9 @@ header,.brand,nav,.pill,.controls,.counter,.scroll,.kicker,.legal,.addresses,.br
 .loading {overflow:hidden;scrollbar-gutter:stable}
 .loading :is(main,footer) {visibility:hidden}
 .loading .loader {visibility:visible;opacity:1;pointer-events:auto;touch-action:none;transition:none}
-.loading .loader img {animation:fill-logo .58s cubic-bezier(.45,0,.2,1) both}
+.loading .loader img,.portrait .loader img {animation:fill-logo .58s cubic-bezier(.45,0,.2,1) both}
+.portrait .loader {position:absolute;visibility:visible;opacity:1;transition:none}
+.portrait .loader img {animation-iteration-count:infinite;animation-direction:alternate}
 @keyframes fill-logo {from {clip-path:inset(100% 0 0)} to {clip-path:inset(0)}}
 
 /* Vetrina */
@@ -367,7 +369,7 @@ dialog[open],.sheet {display:grid;grid-template-columns:46% 1fr}
 dialog::backdrop {background:#2b100ad1;backdrop-filter:blur(5px)}
 .close {z-index:1;position:absolute;right:16px;top:16px;background:var(--cream);width:44px}
 .portrait {position:relative;background:#292428;min-height:min(70svh,650px);overflow:hidden}
-.portrait img {position:absolute;inset:0;height:100%;object-position:center 67%}
+.portrait > img {position:absolute;inset:0;height:100%;object-position:center 67%}
 article {padding:clamp(28px,4vw,60px);padding-top:72px;display:flex;flex-direction:column;justify-content:center}
 article :is(h1,h2) {font-size:clamp(56px,6.1vw,90px)}
 article .kicker {margin-top:auto;margin-bottom:20px}
@@ -457,7 +459,7 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
   dialog,.sheet {width:min(92vw,480px)}
   dialog[open],.sheet {display:block}
   .portrait {min-height:0;height:min(67vw,36svh)}
-  .portrait img {height:100%}
+  .portrait > img {height:100%}
   .close {right:10px;top:10px;border:none}
   article {padding:24px}
   article :is(h1,h2) {font-size:clamp(42px,12vw,64px)}
@@ -575,7 +577,7 @@ article .pill {font-size:16px;height:50px;margin-bottom:40px}
 .product-page .sheet {position:relative;margin:auto;max-height:none}
 .product-page .legal {margin:20px auto 0;width:min(92vw,1040px);padding-top:16px;color:var(--cream)}
 .product-page .description p+p {font:500 16px/1.45 DM,Arial,sans-serif}
-.product-page .portrait img {height:100%}
+.product-page .portrait > img {height:100%}
 .product-page .portrait {min-width:0}
 .product-page article {min-width:0}
 .product-page .kicker {letter-spacing:.07em}
